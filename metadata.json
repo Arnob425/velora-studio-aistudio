@@ -1,0 +1,6 @@
+{
+  "name": "Velora Studio by Arnob",
+  "description": "Done-for-you Minecraft and Discord server setup studio for Bangladeshi gaming communities. Launch-ready architecture, Wick anti-nuke protection, and ongoing care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

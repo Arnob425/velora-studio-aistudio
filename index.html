@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velora Studio by Arnob — Minecraft &amp; Discord Server Setup</title>
+    <meta
+      name="description"
+      content="Done-for-you Minecraft and Discord server setup service for Bangladeshi gaming communities by Arnob."
+    />
+    <meta property="og:title" content="Velora Studio by Arnob" />
+    <meta
+      property="og:description"
+      content="Your Minecraft + Discord server, launch-ready. Roles, channels, plugins, anti-nuke, and bKash booking for BD gaming communities."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#09090d] text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-100">
+    <!-- Hidden static form definition so Netlify Forms detects fields at build time -->
+    <form name="server-setup-order" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="discord_username" />
+      <input type="email" name="email" />
+      <input type="text" name="package_id" />
+      <input type="text" name="package_name" />
+      <input type="text" name="total_bdt" />
+      <input type="text" name="advance_bdt" />
+      <input type="text" name="bkash_trx_id" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

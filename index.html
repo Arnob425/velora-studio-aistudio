@@ -237,6 +237,11 @@
       .embed-btn.primary:hover { background: #4752c4; }
       .embed-btn.success { background: var(--green-deep); color: #ecfdf5; }
       .embed-btn.success:hover { background: #15803d; }
+      .embed-btn.ghost { background: rgba(120, 150, 220, 0.12); color: var(--text); border-color: var(--line); }
+      .embed-btn.ghost:hover { background: rgba(120, 150, 220, 0.22); }
+      .dc-pay-num { font-family: var(--font-mono); font-weight: 700; font-size: 1.28rem; letter-spacing: 0.02em; color: #f9a8c9; margin-top: 8px; overflow-wrap: anywhere; }
+      .side-user .who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 86px; }
+      .side-user .icons { display: none; }
       .embed-btn[disabled] { opacity: 0.65; cursor: default; }
       .log-lines { margin-top: 12px; background: rgba(3, 6, 12, 0.72); border: 1px solid var(--line-soft); border-radius: 9px; padding: 12px 14px; display: grid; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.55; color: #b8c6e2; overflow-wrap: anywhere; }
       .log-lines .t { color: var(--faint); }
@@ -505,6 +510,11 @@
       .modal-close:hover { color: var(--text); border-color: var(--cyan); }
       .modal-form { margin-top: 22px; display: grid; gap: 16px; }
       .otp-input { text-align: center; font-family: var(--font-mono) !important; font-size: 1.6rem !important; font-weight: 700; letter-spacing: 0.42em; }
+      .auth-tabs { display: flex; gap: 6px; background: rgba(7, 11, 18, 0.6); border: 1px solid var(--line-soft); border-radius: 13px; padding: 5px; margin-bottom: 20px; }
+      .auth-tab { flex: 1; min-height: 46px; border: none; border-radius: 9px; background: none; color: var(--muted); font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+      .auth-tab:hover { color: var(--text); }
+      .auth-tab.active { background: #5865f2; color: #fff; }
+      .auth-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
       .modal-msg { display: none; border-radius: 12px; padding: 14px 16px; font-weight: 600; font-size: 0.98rem; }
       .modal-msg.ok { display: block; background: rgba(61, 220, 110, 0.12); border: 1px solid rgba(61, 220, 110, 0.45); color: #bbf7d0; }
       .modal-msg.err { display: block; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; }
@@ -612,15 +622,78 @@
         .contact-row .handle { font-size: 0.94rem; }
         .mini-btn { padding: 10px 13px; }
       }
+
+      /* ---------- animations ---------- */
+      .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+      .aurora span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; will-change: transform; }
+      .aurora span:nth-child(1) { width: 560px; height: 560px; top: -220px; right: -120px; background: radial-gradient(circle, rgba(124, 92, 252, 0.5), transparent 65%); animation: auroraA 22s ease-in-out infinite alternate; }
+      .aurora span:nth-child(2) { width: 480px; height: 480px; top: 32%; left: -200px; background: radial-gradient(circle, rgba(34, 211, 238, 0.34), transparent 65%); animation: auroraB 26s ease-in-out infinite alternate; }
+      .aurora span:nth-child(3) { width: 520px; height: 520px; bottom: -260px; right: 18%; background: radial-gradient(circle, rgba(61, 220, 110, 0.26), transparent 65%); animation: auroraA 30s ease-in-out infinite alternate-reverse; }
+      @keyframes auroraA { from { transform: translate(0, 0) scale(1); } to { transform: translate(-90px, 70px) scale(1.18); } }
+      @keyframes auroraB { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(110px, -60px) scale(0.94); } }
+
+      @keyframes heroIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+      .hero .status-pill { animation: heroIn 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+      .hero h1 { animation: heroIn 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.1s backwards; }
+      .hero .lede { animation: heroIn 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.22s backwards; }
+      .hero-ctas { animation: heroIn 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.34s backwards; }
+      .hero-note { animation: heroIn 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.44s backwards; }
+      .hero .stats { animation: heroIn 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.54s backwards; }
+      @keyframes heroPanel { from { opacity: 0; transform: translateY(34px) scale(0.985); } to { opacity: 1; transform: none; } }
+      .panel-window { animation: heroPanel 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) 0.25s backwards; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.3, 1), box-shadow 0.55s ease; }
+      @media (hover: hover) and (pointer: fine) {
+        .panel-window:hover { transform: translateY(-7px) rotate(-0.35deg) scale(1.004); box-shadow: 0 42px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(140, 170, 255, 0.1), 0 0 120px rgba(124, 92, 252, 0.28); }
+      }
+
+      /* scroll reveal (class added by JS, so no-JS stays visible) */
+      .reveal { opacity: 0; transform: translateY(28px); }
+      .reveal.in { opacity: 1; transform: none; transition: opacity 0.75s cubic-bezier(0.22, 0.8, 0.3, 1), transform 0.75s cubic-bezier(0.22, 0.8, 0.3, 1); }
+
+      /* card hover lift + glow */
+      .svc, .pkg, .stat, .step { transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease; }
+      @media (hover: hover) and (pointer: fine) {
+        .svc:hover { transform: translateY(-6px); border-color: rgba(124, 92, 252, 0.55); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42), 0 0 34px rgba(124, 92, 252, 0.18); }
+        .pkg:hover { transform: translateY(-7px); border-color: rgba(61, 220, 110, 0.55); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 38px rgba(61, 220, 110, 0.16); }
+        .pkg.best:hover { border-color: rgba(61, 220, 110, 0.85); box-shadow: 0 26px 54px rgba(0, 0, 0, 0.5), 0 0 52px rgba(61, 220, 110, 0.3); }
+        .stat:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.5); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4), 0 0 26px rgba(34, 211, 238, 0.15); }
+        .step:hover { transform: translateY(-5px); border-color: rgba(124, 92, 252, 0.5); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.42), 0 0 30px rgba(124, 92, 252, 0.15); }
+        details.faq:hover { border-color: rgba(124, 92, 252, 0.45); }
+      }
+      details.faq { transition: border-color 0.3s ease; }
+      @keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+      details.faq[open] .a { animation: faqIn 0.38s cubic-bezier(0.22, 0.8, 0.3, 1); }
+
+      /* primary button shine sweep */
+      .btn-primary { position: relative; overflow: hidden; }
+      .btn-primary::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+        background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        transform: skewX(-20deg); pointer-events: none;
+      }
+      .btn-primary:hover::after { left: 125%; transition: left 0.75s ease; }
+
+      /* Discord channel switch: pane + message stagger */
+      .dc-pane { animation: paneIn 0.36s cubic-bezier(0.22, 0.8, 0.3, 1); }
+      @keyframes msgIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .dc-pane .msg { animation: msgIn 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+      .dc-pane .msg:nth-child(3) { animation-delay: 0.07s; }
+      .dc-pane .msg:nth-child(4) { animation-delay: 0.14s; }
+      .dc-pane .msg:nth-child(5) { animation-delay: 0.21s; }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .status-pill .dot { animation: none; }
         .dc-pane, .typing .dots i { animation: none; }
+        .aurora span, .hero .status-pill, .hero h1, .hero .lede, .hero-ctas, .hero-note, .hero .stats, .panel-window, .dc-pane .msg, details.faq[open] .a { animation: none; }
+        .reveal { opacity: 1; transform: none; }
+        .btn-primary::after { display: none; }
+        .panel-window:hover, .svc:hover, .pkg:hover, .stat:hover, .step:hover { transform: none; }
         * { transition: none !important; }
       }
     </style>
   </head>
   <body>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <header class="site">
       <div class="wrap nav">
         <a class="brand" href="#top" aria-label="Velora Studio by Arnob — home">
@@ -632,7 +705,7 @@
           <a href="#packages">Packages</a>
           <a href="#work">Recent Work</a>
           <a href="#faq">FAQ</a>
-          <button class="btn btn-login btn-nav" type="button" id="login-btn">Login</button>
+          <button class="btn btn-login btn-nav" type="button" id="login-btn">Register / Login</button>
           <button class="btn btn-admin btn-nav" type="button" id="admin-btn" hidden>Admin</button>
           <a class="btn btn-primary btn-nav" href="#order">Order Now</a>
         </nav>
@@ -670,31 +743,28 @@
               <span class="sq" style="background:#f43f5e"></span>
               <span class="sq" style="background:#fbbf24"></span>
               <span class="sq" style="background:#3ddc6e"></span>
-              <span class="title" id="dc-bar-title">your-server · #announcements</span>
+              <span class="title" id="dc-bar-title">velora-studio · #announcements</span>
               <span class="live">READY</span>
             </div>
             <div class="panel-body">
               <div class="panel-side">
-                <div class="server-head">Your Server
+                <div class="server-head">Velora Studio
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
                 <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Welcome</div>
                 <button class="chan active" type="button" data-channel="announcements" data-topic="সব বড় update এখানে" data-locked="1" aria-pressed="true"><span class="hash">#</span>announcements</button>
-                <button class="chan" type="button" data-channel="rules" data-topic="Member হওয়ার আগে পড়ো" data-locked="1" aria-pressed="false"><span class="hash">#</span>rules</button>
-                <button class="chan" type="button" data-channel="welcome" data-topic="নতুন member-দের শুরু" data-locked="1" aria-pressed="false"><span class="hash">#</span>welcome</button>
+                <button class="chan" type="button" data-channel="rules" data-topic="Velora Studio-র customer rules" data-locked="1" aria-pressed="false"><span class="hash">#</span>rules</button>
+                <button class="chan" type="button" data-channel="welcome" data-topic="Register / login করলে এখানে welcome" data-locked="1" aria-pressed="false"><span class="hash">#</span>welcome</button>
                 <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Community</div>
-                <button class="chan" type="button" data-channel="general" data-topic="সবার আড্ডা আর chat" aria-pressed="false"><span class="hash">#</span>general<span class="badge">3</span></button>
-                <button class="chan" type="button" data-channel="media" data-topic="Screenshot ও build showcase" aria-pressed="false"><span class="hash">#</span>media</button>
-                <button class="chan" type="button" data-channel="bot-commands" data-topic="Bot command এখানে use করো" aria-pressed="false"><span class="hash">#</span>bot-commands</button>
-                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Support</div>
-                <button class="chan" type="button" data-channel="support-tickets" data-topic="Help লাগলে ticket খোলো" aria-pressed="false"><span class="hash">#</span>support-tickets</button>
-                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Staff</div>
-                <button class="chan" type="button" data-channel="mod-logs" data-topic="Staff only · automod log" data-locked="1" aria-pressed="false"><span class="hash">#</span>mod-logs</button>
-                <button class="chan" type="button" data-channel="staff-chat" data-topic="Staff only · coordination" aria-pressed="false"><span class="hash">#</span>staff-chat</button>
+                <button class="chan" type="button" data-channel="general" data-topic="Client-দের chat lounge" aria-pressed="false"><span class="hash">#</span>general</button>
+                <button class="chan" type="button" data-channel="bot-commands" data-topic="/packages /price /order /payment" aria-pressed="false"><span class="hash">#</span>bot-commands</button>
+                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Order &amp; Support</div>
+                <button class="chan" type="button" data-channel="payment-methods" data-topic="bKash payment ও advance amount" data-locked="1" aria-pressed="false"><span class="hash">#</span>payment-methods</button>
+                <button class="chan" type="button" data-channel="support-tickets" data-topic="Help লাগলে এখানে আসো" aria-pressed="false"><span class="hash">#</span>support-tickets</button>
                 <div class="side-user">
                   <div class="side-user-inner">
-                    <span class="avatar-dc av-you" style="width:34px;height:34px;font-size:0.85rem">Y</span>
-                    <span class="who"><b>You</b><span>● Online</span></span>
+                    <span class="avatar-dc av-you" id="dc-side-avatar" style="width:34px;height:34px;font-size:0.85rem">G</span>
+                    <span class="who"><b id="dc-side-name">Guest</b><span id="dc-side-status">● Online</span></span>
                     <span class="icons" aria-hidden="true">
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/></svg>
@@ -758,208 +828,140 @@
 
                   <!-- #rules -->
                   <div class="dc-pane" data-pane="rules" hidden>
-                    <div class="date-divider">Today</div>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
                       <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 7:15 PM</time></div>
-                        <p class="msg-text">Server-এ খেলার আগে rules গুলো পড়ে নাও 👇</p>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>
+                        <p class="msg-text">Order করার আগে আমাদের rules গুলো পড়ে নাও 👇</p>
                         <div class="embed amber">
-                          <div class="embed-title">📜 Server Rules</div>
-                          <p class="embed-desc">সবাই যেন মজা করে খেলতে পারে, তার জন্য এই নিয়মগুলো মানতে হবে:</p>
+                          <div class="embed-title">📜 Velora Studio — Customer Rules</div>
+                          <p class="embed-desc">আমরা শুধু <b>trusted ও honest customer</b>-দের সঙ্গেই কাজ করি। দুই পক্ষই সৎ থাকলে কাজটা সুন্দরভাবে শেষ হয়:</p>
                           <ol class="rules-list">
-                            <li><span><b>সবাইকে respect করো</b> — গালাগালি, harassment বা hate speech চলবে না।</span></li>
-                            <li><span><b>Spam নিষেধ</b> — flood, বারবার একই message বা mass-mention করা যাবে না।</span></li>
-                            <li><span><b>বিজ্ঞাপন নয়</b> — অন্য server-এর invite link permission ছাড়া দেওয়া যাবে না।</span></li>
-                            <li><span><b>Hack চলবে না</b> — Minecraft-এ hack, x-ray বা unfair mod ব্যবহার করলে সরাসরি ban।</span></li>
-                            <li><span><b>Grief করা যাবে না</b> — অন্যের build ভাঙা বা item চুরি করা নিষেধ।</span></li>
-                            <li><span><b>সমস্যা হলে ticket খোলো</b> — staff-এর সিদ্ধান্ত নিয়ে প্রশ্ন থাকলে <button class="mention-chan" type="button" data-goto="support-tickets">#support-tickets</button>-এ জানাও।</span></li>
+                            <li><span><b>Honest থাকতে হবে</b> — scam বা fraud-এর চেষ্টা করলেই order cancel, আর ভবিষ্যতে আর কোনো service পাবে না (blacklist)।</span></li>
+                            <li><span><b>Fake payment চলবে না</b> — ভুয়া TrxID বা edit করা payment screenshot দিলে order সাথে সাথে বাতিল হবে।</span></li>
+                            <li><span><b>50% advance আগে</b> — advance পেলেই কাজ শুরু, বাকি 50% delivery-র পরে। Advance ছাড়া কাজ শুরু হয় না।</span></li>
+                            <li><span><b>সঠিক TrxID দাও</b> — bKash payment-এর আসল TrxID-টা order form-এ বসাতে হবে, নাহলে payment confirm হতে দেরি হবে।</span></li>
+                            <li><span><b>Delivery 24–72 ঘণ্টা</b> — package অনুযায়ী সময় লাগবে; plan confirm করার সময়ই timeline জানিয়ে দেওয়া হবে।</span></li>
+                            <li><span><b>Respectful behaviour</b> — গালাগালি বা হুমকি করলে order cancel হয়ে যেতে পারে। ভদ্রভাবে কথা বললেই সব সমস্যার সমাধান হয়।</span></li>
+                            <li><span><b>Chargeback নয়</b> — payment reverse/chargeback করলে service বন্ধ করে দেওয়া হবে এবং blacklist করা হবে।</span></li>
+                            <li><span><b>Delivery-র পরের fix</b> — setup-এর ছোটখাটো ভুল থাকলে ঠিক করে দেওয়া হবে। নতুন feature বা বড় change চাইলে আলাদা charge লাগতে পারে, সেটা আগেই confirm করে নেওয়া হবে।</span></li>
+                            <li><span><b>Password share কোরো না</b> — তোমার password কখনোই লাগবে না। Discord-এ temporary admin role আর hosting panel-এ sub-user access দিলেই setup করা যায়।</span></li>
                           </ol>
-                          <div class="embed-foot">Rules ভাঙলে warn → mute → ban · Velora Studio</div>
+                          <div class="embed-foot">Order করলেই এই rules মেনে নেওয়া হয়েছে ধরা হবে · Velora Studio by Arnob</div>
                         </div>
-                        <p class="msg-text" style="margin-top:11px">নিচে ✅ react করে rules accept করো, তাহলেই <span class="mention">@Member</span> role পেয়ে যাবে।</p>
-                        <div class="reactions">
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">✅</span><span class="r-count">31</span></button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-violet">C</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-violet">Carl-bot</span><span class="bot-tag">BOT</span><time>Today at 7:16 PM</time></div>
-                        <p class="msg-text">Rules accept করলেই বাকি সব channel তোমার জন্য খুলে যাবে। Welcome aboard! 🙌</p>
+                        <p class="msg-text" style="margin-top:11px">Payment-এর নিয়ম দেখতে <button class="mention-chan" type="button" data-goto="payment-methods">#payment-methods</button>, আর প্রশ্ন থাকলে <button class="mention-chan" type="button" data-goto="support-tickets">#support-tickets</button>-এ আসো।</p>
                       </div>
                     </div>
                   </div>
 
-                  <!-- #welcome -->
-                  <div class="dc-pane" data-pane="welcome" hidden>
-                    <div class="date-divider">Today</div>
+                  <!-- #welcome (dynamic: guest / logged-in user) -->
+                  <div class="dc-pane" data-pane="welcome" id="dc-welcome-pane" hidden>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
                       <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 8:02 PM</time></div>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>
                         <div class="embed cyan">
-                          <div class="embed-title">👋 Welcome to the server!</div>
-                          <p class="embed-desc"><span class="mention">@NewMember</span>, স্বাগতম! তুমি আমাদের community-র নতুন member। শুরু করতে এই ৩টা step follow করো:</p>
-                          <ol class="rules-list">
-                            <li><span><button class="mention-chan" type="button" data-goto="rules">#rules</button> পড়ে ✅ react করে accept করো</span></li>
-                            <li><span><button class="mention-chan" type="button" data-goto="general">#general</button>-এ এসে নিজের পরিচয় দাও</span></li>
-                            <li><span>Minecraft IP পেতে <button class="mention-chan" type="button" data-goto="bot-commands">#bot-commands</button>-এ <code>/ip</code> লেখো</span></li>
-                          </ol>
-                          <div class="embed-foot">কোনো help লাগলে #support-tickets-এ ticket খোলো</div>
+                          <div class="embed-title">👋 Welcome to Velora Studio!</div>
+                          <p class="embed-desc">তুমি এখন <b>guest</b> হিসেবে আছো। <b>Register</b> করে username আর Gmail দিয়ে account খুললে এখানে তোমার নামেই welcome হবে, আর order করাও সহজ হবে। আগে থেকে account থাকলে <b>Login</b> করো — password লাগবে না, email-এ OTP code যাবে।</p>
+                          <div class="embed-actions">
+                            <button class="embed-btn primary" type="button" data-auth-open="register">Register করো</button>
+                            <button class="embed-btn ghost" type="button" data-auth-open="login">Login করো</button>
+                          </div>
+                          <div class="embed-foot">Velora Studio · Minecraft + Discord server setup</div>
                         </div>
-                        <div class="reactions">
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">👋</span><span class="r-count">16</span></button>
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🎉</span><span class="r-count">9</span></button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-rose">R</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:03 PM</time></div>
-                        <p class="msg-text">Welcome bhai! 🎉 general-এ আসো, পরিচয় দাও।</p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-cyan">T</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 8:04 PM</time></div>
-                        <p class="msg-text">রাত ৯টায় lobby-তে event আছে, তুমিও join কোরো!</p>
                       </div>
                     </div>
                   </div>
 
                   <!-- #general -->
                   <div class="dc-pane" data-pane="general" hidden>
-                    <div class="date-divider">Today</div>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
-                      <span class="avatar-dc av-rose">R</span>
+                      <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:41 PM</time></div>
-                        <p class="msg-text">আজকে রাত ৯টায় lobby-তে event, সবাই ready তো? 🔥</p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-cyan">T</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 8:42 PM</time></div>
-                        <p class="msg-text">আমি আসছি! তার আগে নতুন spawn-টা একবার ঘুরে দেখতে হবে।</p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-amber">N</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-amber">Nusrat</span><time>Today at 8:43 PM</time></div>
-                        <p class="msg-text">Event-এর আগে কেউ আমাকে একটু iron দিতে পারবা? 😅 আমার armor এখনো ready না।</p>
-                        <div class="reactions">
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">😂</span><span class="r-count">5</span></button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-rose">R</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:44 PM</time></div>
-                        <p class="msg-text"><span class="mention">@Nusrat</span> spawn-এর chest-এ রেখে দিলাম, নিয়ে নিও।</p>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><span class="role-tag">📌 PINNED</span></div>
+                        <p class="msg-text">এটা Velora Studio-র <b>client chat lounge</b> 💬 এখানে client-রা নিজেদের মধ্যে chat করতে পারো — server নিয়ে কথা, idea share, যেকোনো আড্ডা।</p>
+                        <p class="msg-text">শুধু দুটো অনুরোধ: সবার সঙ্গে <b>respectful</b> থেকো, আর order/payment নিয়ে প্রশ্ন থাকলে <button class="mention-chan" type="button" data-goto="support-tickets">#support-tickets</button> বা <button class="mention-chan" type="button" data-goto="payment-methods">#payment-methods</button> দেখো — ওখানে সব তথ্য সাজানো আছে।</p>
+                        <p class="msg-text">নিচে message লিখে chat শুরু করো 👇 Register/login করা থাকলে তোমার username-এই message যাবে।</p>
                       </div>
                     </div>
                   </div>
 
-                  <!-- #media -->
-                  <div class="dc-pane" data-pane="media" hidden>
-                    <div class="date-divider">Today</div>
+                  <!-- #payment-methods -->
+                  <div class="dc-pane" data-pane="payment-methods" hidden>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
-                      <span class="avatar-dc av-cyan">T</span>
+                      <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 6:18 PM</time></div>
-                        <p class="msg-text">নতুন spawn build-টা শেষ করলাম, কেমন হইছে বলো তো?</p>
-                        <div class="media-card">
-                          <div class="media-scene" aria-hidden="true"><span class="sun"></span><span class="build"></span></div>
-                          <div class="media-cap">spawn-build.png · member showcase</div>
-                        </div>
-                        <div class="reactions">
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">❤️</span><span class="r-count">42</span></button>
-                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🔥</span><span class="r-count">27</span></button>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>
+                        <div class="embed rose">
+                          <div class="embed-title">💳 Payment Methods</div>
+                          <p class="embed-desc">আমাদের payment system একটাই — <b>bKash Send Money</b>। কাজ শুরুর আগে <b>50% advance</b>, বাকি <b>50% delivery-র পরে</b>। কোনো লুকানো charge নেই।</p>
+                          <div class="dc-pay-num">+8801891669706</div>
+                          <p class="embed-desc">bKash <b>Personal</b> number — bKash app → <b>Send Money</b> করে তোমার package-এর advance amount-টা পাঠাও, তারপর <b>TrxID</b>-টা order form-এ বসিয়ে দাও।</p>
+                          <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Discord Setup · ৳499</div><div class="v">Advance ৳250</div></div>
+                            <div class="embed-field"><div class="k">Minecraft Setup · ৳999</div><div class="v">Advance ৳500</div></div>
+                            <div class="embed-field"><div class="k">Full Launch Bundle · ৳1,999</div><div class="v">Advance ৳1,000</div></div>
+                            <div class="embed-field"><div class="k">Monthly Care · ৳499/মাস</div><div class="v">Advance ৳250</div></div>
+                          </div>
+                          <div class="embed-actions">
+                            <button class="embed-btn primary" type="button" data-copy-bkash><span>bKash number copy করো</span></button>
+                            <a class="embed-btn success" href="#order">Order form খোলো</a>
+                          </div>
+                          <div class="embed-foot">Advance পাঠানোর আগে Discord-এ (arnob.exe__) কথা বলে plan confirm করে নাও</div>
                         </div>
                       </div>
                     </div>
                     <div class="msg">
-                      <span class="avatar-dc av-amber">N</span>
+                      <span class="avatar-dc av-owner">A</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-amber">Nusrat</span><time>Today at 6:25 PM</time></div>
-                        <p class="msg-text">কালকের event-এর সেরা মুহূর্তটা clip করে রাখলাম 🎬</p>
-                        <div class="media-card">
-                          <div class="media-scene sunset">
-                            <button class="play" type="button" data-clip aria-label="Play event clip preview">
-                              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                          </div>
-                          <div class="media-cap" data-clip-cap>event-highlight.mp4 · 0:42</div>
-                        </div>
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span></div>
+                        <p class="msg-text">একটা কথা মনে রেখো — <b>fake TrxID দিলে order cancel আর blacklist</b>। সৎভাবে payment করলেই কাজটা সুন্দরভাবে শেষ হবে, ইনশাআল্লাহ। বিস্তারিত <button class="mention-chan" type="button" data-goto="rules">#rules</button>-এ আছে।</p>
                       </div>
                     </div>
                   </div>
 
                   <!-- #bot-commands -->
                   <div class="dc-pane" data-pane="bot-commands" hidden>
-                    <div class="date-divider">Today</div>
-                    <div class="msg">
-                      <span class="avatar-dc av-rose">R</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 5:57 PM</time></div>
-                        <p class="msg-text"><code>/ip</code></p>
-                      </div>
-                    </div>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
                       <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 5:57 PM</time></div>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>
                         <div class="embed cyan">
-                          <div class="embed-title">🎮 Minecraft Server IP</div>
-                          <p class="embed-desc"><code>play.your-server.net</code></p>
-                          <div class="embed-fields">
-                            <div class="embed-field"><div class="k">Version</div><div class="v">1.20 – 1.21</div></div>
-                            <div class="embed-field"><div class="k">Mode</div><div class="v">Survival SMP</div></div>
-                          </div>
+                          <div class="embed-title">🤖 Velora Bot — Commands</div>
+                          <p class="embed-desc">Package, price, order আর payment-এর তথ্য command দিয়েই পেয়ে যাবে:</p>
+                          <ul class="dc-check">
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><code>/packages</code> — সব package ও price</span></li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><code>/price</code> — কোন package-এ কত advance</span></li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><code>/order</code> — order করার নিয়ম</span></li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><code>/payment</code> — bKash number ও payment system</span></li>
+                          </ul>
+                          <div class="embed-foot">Velora Studio · নিচে command লিখে try করো</div>
                         </div>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-cyan">T</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 5:59 PM</time></div>
-                        <p class="msg-text"><code>/rank</code></p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-bot">V</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 5:59 PM</time></div>
-                        <div class="embed">
-                          <div class="embed-title">⭐ Tanvir · Level 12</div>
-                          <div class="xp-bar" aria-hidden="true"><i></i></div>
-                          <p class="embed-desc">পরের level পর্যন্ত আর <b>320 XP</b> বাকি · Server rank <b>#5</b></p>
-                        </div>
-                        <p class="msg-text" style="margin-top:11px">নিচে <code>/ip</code>, <code>/rank</code> বা <code>/help</code> লিখে নিজে try করে দেখো 👇</p>
+                        <p class="msg-text" style="margin-top:11px">নিচে <code>/packages</code>, <code>/price</code>, <code>/order</code> বা <code>/payment</code> লিখে নিজে try করে দেখো 👇</p>
                       </div>
                     </div>
                   </div>
 
                   <!-- #support-tickets -->
                   <div class="dc-pane" data-pane="support-tickets" hidden>
-                    <div class="date-divider">Today</div>
+                    <div class="date-divider">Velora Studio</div>
                     <div class="msg">
                       <span class="avatar-dc av-bot">V</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 4:20 PM</time></div>
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>
                         <div class="embed amber">
                           <div class="embed-title">🎫 Support Ticket</div>
-                          <p class="embed-desc">সমস্যা বা order নিয়ে প্রশ্ন থাকলে ticket খোলো — staff একটা <b>private channel</b>-এ তোমাকে সাহায্য করবে, অন্য কেউ দেখতে পাবে না।</p>
+                          <p class="embed-desc">Order বা setup নিয়ে যেকোনো প্রশ্ন থাকলে support নাও। সবচেয়ে দ্রুত reply পাবে <b>Discord DM</b>-এ — <code>arnob.exe__</code> — অথবা নিচের <b>order form</b> পূরণ করলেই আমরা যোগাযোগ করব।</p>
                           <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Discord</div><div class="v">arnob.exe__</div></div>
+                            <div class="embed-field"><div class="k">Instagram</div><div class="v">@arnob.exe_</div></div>
                             <div class="embed-field"><div class="k">Response</div><div class="v">সাধারণত কয়েক ঘণ্টা</div></div>
-                            <div class="embed-field"><div class="k">Order</div><div class="v">Package বেছে form পূরণ করো</div></div>
+                            <div class="embed-field"><div class="k">Delivery</div><div class="v">24–72 ঘণ্টা</div></div>
                           </div>
                           <div class="embed-actions">
                             <button class="embed-btn primary" type="button" data-ticket>🎫 Ticket খুলো</button>
@@ -972,66 +974,8 @@
                     <div class="msg">
                       <span class="avatar-dc av-owner">A</span>
                       <div class="msg-body">
-                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 4:22 PM</time></div>
-                        <p class="msg-text">Setup order করতে চাইলে package আর server-এর কথা লিখে ticket খুললেই হবে, আমি নিজে reply দেব।</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- #mod-logs -->
-                  <div class="dc-pane" data-pane="mod-logs" hidden>
-                    <div class="date-divider">Today</div>
-                    <div class="msg">
-                      <span class="avatar-dc av-rose">W</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-rose">Wick</span><span class="bot-tag">BOT</span><time>Today at 7:11 PM</time></div>
-                        <div class="embed rose">
-                          <div class="embed-title">🛡️ Anti-nuke protection active</div>
-                          <p class="embed-desc">Channel delete, mass-ban বা role বদলানোর চেষ্টা হলেই Wick সাথে সাথে block করে staff-কে alert পাঠাবে।</p>
-                          <div class="log-lines">
-                            <div><span class="t">[19:02]</span> <span class="warn">AUTOMOD</span> spam link removed in #general</div>
-                            <div><span class="t">[19:05]</span> <span class="warn">WICK</span> mass-mention attempt blocked</div>
-                            <div><span class="t">[19:11]</span> <span class="ok">VERIFIED</span> new member passed verification</div>
-                            <div><span class="t">[19:11]</span> <span class="ok">BACKUP</span> server template saved</div>
-                          </div>
-                          <div class="embed-fields">
-                            <div class="embed-field"><div class="k">Anti-nuke</div><div class="v">ON</div></div>
-                            <div class="embed-field"><div class="k">Automod</div><div class="v">ON</div></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-violet">C</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-violet">Carl-bot</span><span class="bot-tag">BOT</span><time>Today at 7:12 PM</time></div>
-                        <p class="msg-text">সব moderation log এখানেই আসবে — staff ছাড়া কোনো member এই channel দেখতে পাবে না।</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- #staff-chat -->
-                  <div class="dc-pane" data-pane="staff-chat" hidden>
-                    <div class="date-divider">Today</div>
-                    <div class="msg">
-                      <span class="avatar-dc av-owner">A</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 3:40 PM</time></div>
-                        <p class="msg-text">Launch-এর আগে roles গুলো আরেকবার test করে নাও, permission যেন কোথাও leak না হয়।</p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-violet">S</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-violet">Sakib</span><span class="role-tag">MOD</span><time>Today at 3:46 PM</time></div>
-                        <p class="msg-text">Test করা শেষ ✅ <span class="mention">@Member</span> permission ঠিক আছে, staff channel গুলোও hidden।</p>
-                      </div>
-                    </div>
-                    <div class="msg">
-                      <span class="avatar-dc av-owner">A</span>
-                      <div class="msg-body">
-                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 3:48 PM</time></div>
-                        <p class="msg-text">ভালো। Announcement-টা pin করে দাও, তারপর invite link share করব।</p>
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span></div>
+                        <p class="msg-text">Setup order করতে চাইলে কোন package নেবে আর তোমার server সম্পর্কে দুই-এক লাইন লিখে Discord-এ DM করো (<b>arnob.exe__</b>), আমি নিজে reply দেব। Advance পাঠানোর আগে অবশ্যই কথা বলে plan confirm করে নিও।</p>
                       </div>
                     </div>
                   </div>
@@ -1370,7 +1314,7 @@
                 <div class="form-row">
                   <div class="field">
                     <label for="f-name">তোমার নাম</label>
-                    <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="যেমন: Rakib" />
+                    <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="তোমার নাম লেখো" />
                   </div>
                   <div class="field">
                     <label for="f-discord">Discord username</label>
@@ -1486,12 +1430,20 @@
         <button class="modal-close" type="button" id="login-close" aria-label="বন্ধ করো">✕</button>
 
         <div id="login-step-email">
+          <div class="auth-tabs" role="tablist" aria-label="Register or login">
+            <button class="auth-tab" type="button" id="auth-tab-register" role="tab" aria-selected="false">Register</button>
+            <button class="auth-tab active" type="button" id="auth-tab-login" role="tab" aria-selected="true">Login</button>
+          </div>
           <h3 id="login-title">Email দিয়ে login করো</h3>
-          <p class="modal-sub">তোমার email-এ একটা 6-digit OTP code পাঠাব। Password লাগবে না — code-টা বসালেই login হয়ে যাবে।</p>
+          <p class="modal-sub" id="login-sub">তোমার email-এ একটা 6-digit OTP code পাঠাব। Password লাগবে না — code-টা বসালেই login হয়ে যাবে।</p>
           <form class="modal-form" id="otp-email-form">
+            <div class="field" id="username-field" hidden>
+              <label for="register-username">তোমার username</label>
+              <input id="register-username" type="text" autocomplete="username" maxlength="30" placeholder="যেমন: Arnob" />
+            </div>
             <div class="field">
-              <label for="login-email">তোমার email</label>
-              <input id="login-email" type="email" autocomplete="email" placeholder="যেমন: rakib@gmail.com" required />
+              <label for="login-email">তোমার Gmail / email</label>
+              <input id="login-email" type="email" autocomplete="email" placeholder="যেমন: yourname@gmail.com" required />
             </div>
             <div class="modal-msg" id="login-msg" role="status" aria-live="polite"></div>
             <button class="btn btn-primary submit-btn" type="submit" id="otp-send-btn">OTP পাঠাও</button>
@@ -1517,7 +1469,7 @@
 
         <div id="login-step-user" hidden>
           <h3>তুমি login করা আছো</h3>
-          <p class="modal-sub">এই email দিয়ে login করা আছে:</p>
+          <p class="modal-sub">তুমি এই account দিয়ে login করা আছো:</p>
           <div class="logged-email" id="logged-email"></div>
           <div class="modal-form">
             <div class="modal-msg" id="user-msg" role="status" aria-live="polite"></div>
@@ -1743,6 +1695,8 @@
         var adminBtn = $("admin-btn");
         var modal = $("login-modal");
         var loginEmail = "";
+        var authMode = "login"; // "register" | "login"
+        var pendingUsername = "";
         var resendTimer = null;
 
         function showModalMsg(id, kind, text) {
@@ -1760,27 +1714,51 @@
           $("login-step-otp").hidden = step !== "otp";
           $("login-step-user").hidden = step !== "user";
         }
-        function openModal() {
+        function setAuthMode(mode) {
+          authMode = mode === "register" ? "register" : "login";
+          var isReg = authMode === "register";
+          $("auth-tab-register").classList.toggle("active", isReg);
+          $("auth-tab-login").classList.toggle("active", !isReg);
+          $("auth-tab-register").setAttribute("aria-selected", isReg ? "true" : "false");
+          $("auth-tab-login").setAttribute("aria-selected", isReg ? "false" : "true");
+          $("username-field").hidden = !isReg;
+          $("login-title").textContent = isReg ? "Register করো" : "Email দিয়ে login করো";
+          $("login-sub").textContent = isReg
+            ? "Username আর Gmail দাও — email-এ একটা 6-digit OTP code পাঠাব। Code-টা বসালেই তোমার account তৈরি হয়ে যাবে, password লাগবে না।"
+            : "তোমার email-এ একটা 6-digit OTP code পাঠাব। Password লাগবে না — code-টা বসালেই login হয়ে যাবে।";
+          $("otp-send-btn").textContent = isReg ? "Register করে OTP পাঠাও" : "OTP পাঠাও";
+          clearModalMsg("login-msg");
+        }
+        function openModal(mode) {
           modal.hidden = false;
           document.body.style.overflow = "hidden";
           if (currentUser) {
-            $("logged-email").textContent = currentUser.email || "";
+            var uname = getUsername(currentUser);
+            $("logged-email").textContent = uname ? uname + " · " + (currentUser.email || "") : (currentUser.email || "");
             clearModalMsg("user-msg");
             showStep("user");
           } else {
+            setAuthMode(mode || authMode);
             showStep("email");
-            clearModalMsg("login-msg");
             if (!supabase) {
-              showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
+              showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে register/login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
             }
-            setTimeout(function () { $("login-email").focus(); }, 60);
+            setTimeout(function () {
+              (authMode === "register" ? $("register-username") : $("login-email")).focus();
+            }, 60);
           }
         }
         function closeModal() {
           modal.hidden = true;
           document.body.style.overflow = "";
         }
-        loginBtn.addEventListener("click", openModal);
+        loginBtn.addEventListener("click", function () { openModal("login"); });
+        $("auth-tab-register").addEventListener("click", function () { setAuthMode("register"); $("register-username").focus(); });
+        $("auth-tab-login").addEventListener("click", function () { setAuthMode("login"); $("login-email").focus(); });
+        document.addEventListener("click", function (e) {
+          var opener = e.target.closest ? e.target.closest("[data-auth-open]") : null;
+          if (opener) openModal(opener.getAttribute("data-auth-open"));
+        });
         $("login-close").addEventListener("click", closeModal);
         modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
         document.addEventListener("keydown", function (e) {
@@ -1809,15 +1787,17 @@
           }, 1000);
         }
 
-        function sendOtp(email, msgId, btn) {
+        function sendOtp(email, msgId, btn, username) {
           btn.disabled = true;
           var original = btn.textContent;
           btn.textContent = "পাঠানো হচ্ছে…";
+          var otpOptions = { shouldCreateUser: true };
+          if (username) otpOptions.data = { username: username };
           return supabase.auth.signInWithOtp({
             email: email,
             // No emailRedirectTo: the OTP code flow needs none, and any
             // magic link falls back to the Site URL configured in Supabase.
-            options: { shouldCreateUser: true }
+            options: otpOptions
           }).then(function (res) {
             if (res.error) throw res.error;
             loginEmail = email;
@@ -1839,16 +1819,26 @@
           e.preventDefault();
           var email = $("login-email").value.trim();
           if (!email) return;
+          var username = "";
+          if (authMode === "register") {
+            username = $("register-username").value.trim();
+            if (username.length < 2) {
+              showModalMsg("login-msg", "err", "Register করতে একটা username দাও (কমপক্ষে ২ অক্ষর)।");
+              $("register-username").focus();
+              return;
+            }
+          }
           if (!supabase) {
-            showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
+            showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে register/login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
             return;
           }
-          sendOtp(email, "login-msg", $("otp-send-btn"));
+          pendingUsername = username;
+          sendOtp(email, "login-msg", $("otp-send-btn"), username);
         });
 
         $("otp-resend-btn").addEventListener("click", function () {
           if (!supabase || !loginEmail) return;
-          sendOtp(loginEmail, "otp-msg", $("otp-resend-btn"));
+          sendOtp(loginEmail, "otp-msg", $("otp-resend-btn"), pendingUsername);
         });
         $("otp-back-btn").addEventListener("click", function () {
           showStep("email");
@@ -1871,6 +1861,12 @@
             .then(function (res) {
               if (res.error) throw res.error;
               currentUser = (res.data && res.data.user) || currentUser;
+              if (pendingUsername && currentUser) {
+                currentUser.user_metadata = currentUser.user_metadata || {};
+                currentUser.user_metadata.username = pendingUsername;
+                // Persist the username on the account (covers existing users too)
+                supabase.auth.updateUser({ data: { username: pendingUsername } }).catch(function () {});
+              }
               updateAuthUI();
               track("login", null);
               closeModal();
@@ -1888,6 +1884,7 @@
           if (!supabase) return;
           supabase.auth.signOut().then(function () {
             currentUser = null;
+            pendingUsername = "";
             updateAuthUI();
             closeModal();
           }).catch(function () {
@@ -1895,18 +1892,32 @@
           });
         });
 
+        function getUsername(user) {
+          if (!user) return "";
+          var meta = user.user_metadata || {};
+          if (meta.username) return String(meta.username);
+          if (pendingUsername && user.email && loginEmail === user.email) return pendingUsername;
+          return user.email ? user.email.split("@")[0] : "";
+        }
+
         function updateAuthUI() {
           if (currentUser && currentUser.email) {
-            var name = currentUser.email.split("@")[0];
+            var uname = getUsername(currentUser);
+            var name = uname || currentUser.email.split("@")[0];
             if (name.length > 14) name = name.slice(0, 14) + "…";
-            loginBtn.innerHTML = '<span class="avatar-dot">' + esc(currentUser.email.charAt(0).toUpperCase()) + "</span><span>" + esc(name) + "</span>";
-            loginBtn.setAttribute("aria-label", "Login করা আছে: " + currentUser.email);
+            loginBtn.innerHTML = '<span class="avatar-dot">' + esc(name.charAt(0).toUpperCase()) + "</span><span>" + esc(name) + "</span>";
+            loginBtn.setAttribute("aria-label", "Login করা আছে: " + uname + " (" + currentUser.email + ")");
+            window.__veloraUser = { username: uname, email: currentUser.email };
             checkAdmin();
           } else {
-            loginBtn.textContent = "Login";
+            loginBtn.textContent = "Register / Login";
             loginBtn.removeAttribute("aria-label");
             adminBtn.hidden = true;
+            window.__veloraUser = null;
           }
+          try {
+            window.dispatchEvent(new CustomEvent("velora-auth", { detail: window.__veloraUser }));
+          } catch (e) { /* older browsers: welcome pane stays guest */ }
         }
 
         /* Admin button exists only when the server says this user is admin */
@@ -1930,6 +1941,8 @@
             if (event === "SIGNED_IN" && currentUser && !wasLoggedIn) track("login", null);
           });
         }
+
+        updateAuthUI();
 
         /* ============================================================
            Admin panel
@@ -2218,7 +2231,7 @@
           });
           nameEl.textContent = id;
           topicEl.textContent = btn.getAttribute("data-topic") || "";
-          barTitle.textContent = "your-server · #" + id;
+          barTitle.textContent = "velora-studio · #" + id;
           var badge = btn.querySelector(".badge");
           if (badge) badge.remove();
           var isLocked = btn.getAttribute("data-locked") === "1";
@@ -2242,11 +2255,11 @@
           });
         });
 
-        /* channel mentions inside messages jump to that channel */
-        root.querySelectorAll("[data-goto]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            selectChannel(el.getAttribute("data-goto"), false);
-          });
+        /* channel mentions inside messages jump to that channel (delegated:
+           the welcome pane is re-rendered on login/logout) */
+        root.addEventListener("click", function (e) {
+          var el = e.target.closest ? e.target.closest("[data-goto]") : null;
+          if (el) selectChannel(el.getAttribute("data-goto"), false);
         });
 
         /* reactions toggle + count */
@@ -2298,7 +2311,8 @@
         }
 
         function appendUserMsg(text) {
-          var built = buildMsg("av-you", "Y", "", "You", false);
+          var who = identity ? identity.username : "Guest";
+          var built = buildMsg("av-you", who.charAt(0).toUpperCase() || "G", "", who, false);
           var p = document.createElement("p");
           p.className = "msg-text";
           p.textContent = text;
@@ -2328,24 +2342,38 @@
         function botReplyFor(text) {
           var cmd = text.trim().toLowerCase();
           if (current === "bot-commands") {
-            if (cmd === "/ip") {
-              return '<div class="embed cyan"><div class="embed-title">🎮 Minecraft Server IP</div>' +
-                '<p class="embed-desc"><code>play.your-server.net</code></p>' +
-                '<div class="embed-fields"><div class="embed-field"><div class="k">Version</div><div class="v">1.20 – 1.21</div></div>' +
-                '<div class="embed-field"><div class="k">Mode</div><div class="v">Survival SMP</div></div></div></div>';
+            if (cmd === "/packages" || cmd === "/price") {
+              return '<div class="embed cyan"><div class="embed-title">📦 Velora Studio — Packages</div>' +
+                '<div class="embed-fields">' +
+                '<div class="embed-field"><div class="k">Discord Setup</div><div class="v">৳499 থেকে · advance ৳250</div></div>' +
+                '<div class="embed-field"><div class="k">Minecraft Setup</div><div class="v">৳999 থেকে · advance ৳500</div></div>' +
+                '<div class="embed-field"><div class="k">Full Launch Bundle</div><div class="v">৳1,999 থেকে · advance ৳1,000</div></div>' +
+                '<div class="embed-field"><div class="k">Monthly Care</div><div class="v">৳499/মাস · advance ৳250</div></div>' +
+                '</div><p class="embed-desc">সব package-এই <b>50% advance</b> দিয়ে কাজ শুরু, বাকি 50% delivery-র পরে। Delivery <b>24–72 ঘণ্টা</b>।</p>' +
+                '<div class="embed-actions"><a class="embed-btn primary" href="#packages">Packages দেখো</a></div></div>';
             }
-            if (cmd === "/rank") {
-              return '<div class="embed"><div class="embed-title">⭐ You · Level 1</div>' +
-                '<div class="xp-bar" aria-hidden="true"><i style="width:12%"></i></div>' +
-                '<p class="embed-desc">Chat আর event-এ অংশ নিলেই XP বাড়বে। পরের level পর্যন্ত আর <b>88 XP</b> বাকি।</p></div>';
+            if (cmd === "/order") {
+              return '<div class="embed green"><div class="embed-title">🛒 Order করার নিয়ম</div>' +
+                '<p class="embed-desc">১. Package বেছে <b>order form</b> পূরণ করো, অথবা Discord-এ <code>arnob.exe__</code>-কে DM করো।<br>' +
+                '২. Plan আর final price confirm হবে।<br>' +
+                '৩. bKash-এ <b>50% advance</b> পাঠিয়ে TrxID দিলেই কাজ শুরু।<br>' +
+                '৪. Delivery <b>24–72 ঘণ্টায়</b>, বাকি 50% delivery-র পরে।</p>' +
+                '<div class="embed-actions"><a class="embed-btn success" href="#order">Order form খোলো</a></div></div>';
+            }
+            if (cmd === "/payment") {
+              return '<div class="embed rose"><div class="embed-title">💳 Payment — bKash</div>' +
+                '<p class="embed-desc">bKash <b>Personal (Send Money)</b>:</p>' +
+                '<div class="dc-pay-num">+8801891669706</div>' +
+                '<p class="embed-desc">Advance: Discord ৳250 · Minecraft ৳500 · Full Bundle ৳1,000 · Monthly Care ৳250। Payment করে <b>TrxID</b>-টা order form-এ বসিয়ে দাও।</p>' +
+                '<div class="embed-actions"><button class="embed-btn primary" type="button" data-copy-bkash><span>Number copy করো</span></button></div></div>';
             }
             if (cmd === "/help") {
-              return '<p class="msg-text">Available command: <code>/ip</code> server IP, <code>/rank</code> তোমার level, <code>/help</code> এই list।</p>';
+              return '<p class="msg-text">Available command: <code>/packages</code> package ও price, <code>/price</code> advance amount, <code>/order</code> order-এর নিয়ম, <code>/payment</code> bKash তথ্য।</p>';
             }
             return '<p class="msg-text">এই command-টা চিনলাম না 😅 <code>/help</code> লিখে available command গুলো দেখো।</p>';
           }
           if (current === "support-tickets") {
-            return '<p class="msg-text">Ticket-এ তোমার message পৌঁছেছে ✅ Staff শীঘ্রই এখানেই reply দেবে। Order-এর জন্য package-এর নামটা লিখে রাখলেই হবে।</p>';
+            return '<p class="msg-text">ধন্যবাদ! আসল support-এর জন্য Discord-এ <b>arnob.exe__</b>-কে DM করো অথবা <a class="mention-chan" href="#order" style="text-decoration:none">order form</a> পূরণ করো — ওখান থেকেই আমরা reply দেব। Package-এর নামটা লিখে রাখলে আরও দ্রুত হবে ✅</p>';
           }
           return null;
         }
@@ -2364,34 +2392,154 @@
           input.focus();
         });
 
-        /* support ticket button */
+        /* support ticket button — real routes to reach Velora Studio */
         var ticketBtn = root.querySelector("[data-ticket]");
         if (ticketBtn) {
           ticketBtn.addEventListener("click", function () {
-            ticketBtn.disabled = true;
-            ticketBtn.textContent = "✓ Ticket খোলা হয়েছে";
             appendBotMsg(
-              '<div class="embed amber"><div class="embed-title">🎫 Ticket তৈরি হয়েছে</div>' +
-              '<p class="embed-desc">তোমার জন্য একটা <b>private ticket channel</b> খোলা হয়েছে। নিচে তোমার সমস্যা বা package-এর কথা লিখে পাঠাও, staff reply দেবে।</p></div>'
+              '<div class="embed amber"><div class="embed-title">🎫 Ticket — কীভাবে support পাবে</div>' +
+              '<p class="embed-desc">সবচেয়ে দ্রুত: Discord-এ <code>arnob.exe__</code>-কে DM করে package-এর নাম আর তোমার প্রশ্নটা লিখে পাঠাও। ' +
+              'অথবা নিচের order form পূরণ করো — form পাঠাতে কোনো টাকা লাগবে না, আগে plan ও price confirm হবে।</p>' +
+              '<div class="embed-actions"><a class="embed-btn success" href="#order">Order form খোলো</a></div></div>'
             );
-            setTimeout(function () { input.focus(); }, 850);
           });
         }
 
-        /* media clip preview */
-        var clipBtn = root.querySelector("[data-clip]");
-        var clipCap = root.querySelector("[data-clip-cap]");
-        if (clipBtn && clipCap) {
-          var clipOn = false;
-          clipBtn.addEventListener("click", function () {
-            clipOn = !clipOn;
-            clipCap.textContent = clipOn
-              ? "▶ Preview চলছে… আসল server-এ এখানে video play হবে"
-              : "event-highlight.mp4 · 0:42";
-          });
+        /* ---------- identity: welcome pane + sidebar user ---------- */
+        var identity = window.__veloraUser || null;
+        var welcomePane = document.getElementById("dc-welcome-pane");
+
+        function escHtml(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
         }
+
+        function renderWelcome() {
+          if (!welcomePane) return;
+          var inner;
+          if (identity && identity.username) {
+            inner =
+              '<div class="msg"><span class="avatar-dc av-bot">V</span><div class="msg-body">' +
+              '<div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>' +
+              '<div class="embed cyan">' +
+              '<div class="embed-title">👋 Welcome, ' + escHtml(identity.username) + '!</div>' +
+              '<p class="embed-desc"><span class="mention">@' + escHtml(identity.username) + '</span>, Velora Studio-তে স্বাগতম! তুমি login করা আছো — এখন order করা আর package নেওয়া আরও সহজ।</p>' +
+              '<div class="embed-fields">' +
+              '<div class="embed-field"><div class="k">Username</div><div class="v">' + escHtml(identity.username) + '</div></div>' +
+              '<div class="embed-field"><div class="k">Gmail</div><div class="v" style="overflow-wrap:anywhere">' + escHtml(identity.email || "") + '</div></div>' +
+              '</div>' +
+              '<ol class="rules-list">' +
+              '<li><span><button class="mention-chan" type="button" data-goto="rules">#rules</button> পড়ে নাও — trusted ও honest customer-দের জন্যই আমাদের service</span></li>' +
+              '<li><span><button class="mention-chan" type="button" data-goto="payment-methods">#payment-methods</button>-এ bKash payment-এর নিয়ম দেখো</span></li>' +
+              '<li><span>Package বেছে order করো, অথবা <button class="mention-chan" type="button" data-goto="general">#general</button>-এ client-দের সঙ্গে chat করো</span></li>' +
+              '</ol>' +
+              '<div class="embed-actions"><a class="embed-btn success" href="#order">Order করো</a>' +
+              '<a class="embed-btn ghost" href="#packages">Packages দেখো</a></div>' +
+              '<div class="embed-foot">কোনো help লাগলে #support-tickets-এ আসো · Velora Studio</div>' +
+              '</div></div></div>';
+          } else {
+            inner =
+              '<div class="msg"><span class="avatar-dc av-bot">V</span><div class="msg-body">' +
+              '<div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span></div>' +
+              '<div class="embed cyan">' +
+              '<div class="embed-title">👋 Welcome to Velora Studio!</div>' +
+              '<p class="embed-desc">তুমি এখন <b>guest</b> হিসেবে আছো। <b>Register</b> করে username আর Gmail দিয়ে account খুললে এখানে তোমার নামেই welcome হবে, আর order করাও সহজ হবে। আগে থেকে account থাকলে <b>Login</b> করো — password লাগবে না, email-এ OTP code যাবে।</p>' +
+              '<div class="embed-actions">' +
+              '<button class="embed-btn primary" type="button" data-auth-open="register">Register করো</button>' +
+              '<button class="embed-btn ghost" type="button" data-auth-open="login">Login করো</button>' +
+              '</div>' +
+              '<div class="embed-foot">Velora Studio · Minecraft + Discord server setup</div>' +
+              '</div></div></div>';
+          }
+          welcomePane.innerHTML = '<div class="date-divider">Velora Studio</div>' + inner;
+        }
+
+        function renderSideUser() {
+          var avatar = document.getElementById("dc-side-avatar");
+          var name = document.getElementById("dc-side-name");
+          var status = document.getElementById("dc-side-status");
+          if (!avatar || !name || !status) return;
+          if (identity && identity.username) {
+            avatar.textContent = identity.username.charAt(0).toUpperCase();
+            name.textContent = identity.username;
+            status.textContent = "● Online";
+          } else {
+            avatar.textContent = "G";
+            name.textContent = "Guest";
+            status.textContent = "● Online";
+          }
+        }
+
+        window.addEventListener("velora-auth", function (e) {
+          identity = e.detail || null;
+          renderWelcome();
+          renderSideUser();
+        });
+        renderWelcome();
+        renderSideUser();
 
         selectChannel("announcements", false);
+      })();
+    </script>
+    <script>
+      /* Scroll-reveal + stat count-up (progressive enhancement) */
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var targets = document.querySelectorAll(
+          "section.block .sec-head, .svc, .pkg, .step, details.faq, .advance-table, .form-card"
+        );
+        if (reduced || !("IntersectionObserver" in window)) {
+          targets.forEach(function (el) { el.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          targets.forEach(function (el) {
+            var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+            el.style.transitionDelay = Math.min(siblings, 4) * 70 + "ms";
+            el.classList.add("reveal");
+            io.observe(el);
+          });
+        }
+
+        /* count-up for plain-number hero stats (48 / 47) */
+        var nums = document.querySelectorAll(".hero .stat .num");
+        nums.forEach(function (el) {
+          var target = parseInt(el.textContent.trim(), 10);
+          if (reduced || isNaN(target) || String(target) !== el.textContent.trim()) return;
+          var done = false;
+          function run() {
+            if (done) return;
+            done = true;
+            var start = null;
+            function frame(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / 1300, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = String(Math.round(target * eased));
+              if (p < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+          }
+          if ("IntersectionObserver" in window) {
+            var cio = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) { run(); cio.disconnect(); }
+              });
+            }, { threshold: 0.4 });
+            cio.observe(el);
+          } else {
+            run();
+          }
+        });
       })();
     </script>
   </body>

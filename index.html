@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Velora Studio by Arnob — premium done-for-you Minecraft + Discord server setup for Bangladeshi gaming communities. Packages from ৳499." />
+    <meta name="description" content="Velora Studio by Arnob — premium done-for-you Minecraft + Discord server setup for Bangladeshi gaming communities. Packages from ৳100 — Full Combo (Discord + Minecraft + Care) ৳400." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%2322c55e'/%3E%3Crect x='3' y='3' width='26' height='9' rx='5' fill='%234ade80'/%3E%3Crect x='9' y='17' width='5' height='5' fill='%23052e16'/%3E%3Crect x='18' y='17' width='5' height='5' fill='%23052e16'/%3E%3C/svg%3E" />
     <title>Velora Studio by Arnob — Minecraft + Discord Server Setup</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -310,7 +310,9 @@
       .svc.care li svg { color: var(--cyan); }
 
       /* ---------- packages ---------- */
-      .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+      .cards-4 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: stretch; }
+      .cards-4 .pkg { grid-column: span 2; }
+      .cards-4 .pkg.combo { grid-column: span 3; }
       .pkg {
         position: relative; display: flex; flex-direction: column;
         background: linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -332,6 +334,9 @@
       .pkg .price { font-family: var(--font-display); font-weight: 800; font-size: 2.15rem; line-height: 1.05; margin-top: 16px; }
       .pkg .price small { font-size: 0.95rem; font-weight: 600; color: var(--muted); font-family: var(--font-body); }
       .pkg .from { color: var(--faint); font-size: 0.9rem; }
+      .pkg .save { margin-top: 8px; font-weight: 700; font-size: 0.95rem; color: var(--green); }
+      .pkg .save s { color: var(--faint); font-weight: 600; }
+      .pkg .adv { margin-top: 4px; color: var(--muted); font-size: 0.94rem; font-weight: 600; }
       .pkg ul { list-style: none; margin: 20px 0 26px; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; flex: 1; }
       .pkg li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.97rem; font-weight: 500; }
       .pkg li svg { flex: none; margin-top: 5px; color: var(--green); }
@@ -583,7 +588,8 @@
       /* ---------- responsive ---------- */
       @media (max-width: 1020px) {
         .cards-4 { grid-template-columns: repeat(2, 1fr); }
-        .pkg.best { order: -1; }
+        .cards-4 .pkg, .cards-4 .pkg.combo { grid-column: span 1; }
+        .cards-4 .pkg.best { grid-column: span 2; order: -1; }
         .steps { grid-template-columns: repeat(2, 1fr); }
       }
       @media (max-width: 900px) {
@@ -595,6 +601,7 @@
         body { font-size: 16px; }
         .wrap { width: calc(100% - 32px); }
         .cards-4, .steps, .form-row { grid-template-columns: 1fr; }
+        .cards-4 .pkg, .cards-4 .pkg.combo, .cards-4 .pkg.best { grid-column: span 1; }
         .stats { grid-template-columns: repeat(3, 1fr); gap: 9px; }
         .stat { padding: 13px 12px; }
         .stat .num { font-size: 1.3rem; }
@@ -725,7 +732,7 @@
               Bangladeshi Minecraft owner, gaming creator আর ছোট community-দের জন্য done-for-you setup।
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="#packages">Packages দেখো — ৳499 থেকে
+              <a class="btn btn-primary" href="#packages">Packages দেখো — ৳100 থেকে
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a class="btn btn-ghost" href="#work">আমার আগের কাজ দেখো</a>
@@ -807,6 +814,8 @@
                           <div class="embed-fields">
                             <div class="embed-field"><div class="k">Delivery</div><div class="v">24–72 hours</div></div>
                             <div class="embed-field"><div class="k">Handover</div><div class="v">Checklist সহ</div></div>
+                            <div class="embed-field"><div class="k">Full Combo Package</div><div class="v">৳400 <s style="color:var(--faint)">৳500</s> · save ৳100</div></div>
+                            <div class="embed-field"><div class="k">Starting from</div><div class="v">Discord ৳150 · Minecraft ৳250</div></div>
                           </div>
                           <div class="embed-foot">Velora Studio · setup complete</div>
                         </div>
@@ -902,10 +911,11 @@
                           <div class="dc-pay-num">+8801891669706</div>
                           <p class="embed-desc">bKash <b>Personal</b> number — bKash app → <b>Send Money</b> করে তোমার package-এর advance amount-টা পাঠাও, তারপর <b>TrxID</b>-টা order form-এ বসিয়ে দাও।</p>
                           <div class="embed-fields">
-                            <div class="embed-field"><div class="k">Discord Setup · ৳499</div><div class="v">Advance ৳250</div></div>
-                            <div class="embed-field"><div class="k">Minecraft Setup · ৳999</div><div class="v">Advance ৳500</div></div>
-                            <div class="embed-field"><div class="k">Full Launch Bundle · ৳1,999</div><div class="v">Advance ৳1,000</div></div>
-                            <div class="embed-field"><div class="k">Monthly Care · ৳499/মাস</div><div class="v">Advance ৳250</div></div>
+                            <div class="embed-field"><div class="k">Full Discord Setup · ৳150</div><div class="v">Advance ৳75</div></div>
+                            <div class="embed-field"><div class="k">Minecraft Setup · ৳250</div><div class="v">Advance ৳125</div></div>
+                            <div class="embed-field"><div class="k">Monthly Extra Care · ৳100/মাস</div><div class="v">Advance ৳50</div></div>
+                            <div class="embed-field"><div class="k">Minecraft + Care Combo · ৳300</div><div class="v">Advance ৳150</div></div>
+                            <div class="embed-field"><div class="k">Full Combo · ৳400 (regular ৳500)</div><div class="v">Advance ৳200 · save ৳100</div></div>
                           </div>
                           <div class="embed-actions">
                             <button class="embed-btn primary" type="button" data-copy-bkash><span>bKash number copy করো</span></button>
@@ -1068,57 +1078,79 @@
           <div class="sec-head">
             <span class="kicker">Packages &amp; Pricing</span>
             <h2>সোজা price, কোনো ঘোরপ্যাঁচ নেই</h2>
-            <p>Server-এর size অনুযায়ী final price একটু বদলাতে পারে — order-এর আগে plan আর price দুটোই confirm করে নেব।</p>
+            <p>আলাদা আলাদা নিলে Discord ৳150 + Minecraft ৳250 + Care ৳100 = ৳500 — কিন্তু <b>Full Combo Package-এ সব একসঙ্গে মাত্র ৳400</b>, মানে ৳100 সাশ্রয়। Order-এর আগে plan আর price দুটোই confirm করে নেব।</p>
           </div>
           <div class="cards-4">
             <article class="pkg">
               <span class="pkg-name">Discord Only</span>
-              <h3>Discord Setup</h3>
-              <div class="price">৳499 <small>থেকে</small></div>
+              <h3>Full Discord Server Setup</h3>
+              <div class="price">৳150</div>
+              <p class="adv">50% advance: ৳75</p>
               <ul>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Channel, category ও voice setup</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Role ও permission structure</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Welcome, rules ও basic bot</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-nuke ও automod protection</li>
               </ul>
-              <button class="btn btn-outline pkg-btn" type="button" data-package="Discord Setup — ৳499 থেকে">এই package নাও</button>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Full Discord Server Setup — ৳150">এই package নাও</button>
             </article>
 
             <article class="pkg">
               <span class="pkg-name">Minecraft Only</span>
-              <h3>Minecraft Setup</h3>
-              <div class="price">৳999 <small>থেকে</small></div>
+              <h3>Minecraft Server Setup</h3>
+              <div class="price">৳250</div>
+              <p class="adv">50% advance: ৳125</p>
               <ul>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Essential plugin setup</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rank ও permission config</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Spawn protection ও basic config</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic performance config</li>
               </ul>
-              <button class="btn btn-outline pkg-btn" type="button" data-package="Minecraft Setup — ৳999 থেকে">এই package নাও</button>
-            </article>
-
-            <article class="pkg best">
-              <span class="best-tag">★ BEST VALUE</span>
-              <span class="pkg-name">Minecraft + Discord</span>
-              <h3>Full Launch Bundle</h3>
-              <div class="price">৳1,999 <small>থেকে</small></div>
-              <ul>
-                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Discord + Minecraft দুটো setup-ই</li>
-                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-nuke ও automod protection</li>
-                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Announcement setup</li>
-                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Launch checklist handover</li>
-              </ul>
-              <button class="btn btn-primary pkg-btn" type="button" data-package="Full Launch Bundle — ৳1,999 থেকে">Bundle নাও</button>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Minecraft Server Setup — ৳250">এই package নাও</button>
             </article>
 
             <article class="pkg">
               <span class="pkg-name">Monthly</span>
-              <h3>Monthly Care</h3>
-              <div class="price">৳499 <small>/ মাস</small></div>
+              <h3>Monthly Extra Care</h3>
+              <div class="price">৳100 <small>/ মাস</small></div>
+              <p class="adv">50% advance: ৳50</p>
               <ul>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup check</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ছোট update ও problem fix</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>নতুন channel / rank যোগ করা</li>
                 <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
               </ul>
-              <button class="btn btn-outline pkg-btn" type="button" data-package="Monthly Care — ৳499/মাস">Care plan নাও</button>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Monthly Extra Care — ৳100/মাস">Care plan নাও</button>
+            </article>
+
+            <article class="pkg combo">
+              <span class="pkg-name">Combo · Minecraft + Care</span>
+              <h3>Minecraft + Care Combo</h3>
+              <div class="price">৳300</div>
+              <p class="save"><s>Regular ৳350</s> · ৳50 সাশ্রয়</p>
+              <p class="adv">50% advance: ৳150</p>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minecraft Server Setup পুরোটা (৳250)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>সঙ্গে ১ মাসের Monthly Extra Care (৳100)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Launch-এর পরেও backup check ও problem fix</li>
+              </ul>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Minecraft + Care Combo — ৳300">Combo নাও</button>
+            </article>
+
+            <article class="pkg combo best">
+              <span class="best-tag">★ BEST VALUE</span>
+              <span class="pkg-name">Full Combo · Discord + Minecraft + Care</span>
+              <h3>Full Combo Package</h3>
+              <div class="price">৳400</div>
+              <p class="save"><s>Regular ৳500</s> · ৳100 সাশ্রয় (save ৳100)</p>
+              <p class="adv">50% advance: ৳200</p>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Full Discord Server Setup (৳150)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minecraft Server Setup (৳250)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>সঙ্গে ১ মাসের Monthly Extra Care (৳100)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-nuke, announcement ও launch checklist handover</li>
+              </ul>
+              <button class="btn btn-primary pkg-btn" type="button" data-package="Full Combo Package — ৳400">Full Combo নাও</button>
             </article>
           </div>
           <div class="pay-note">
@@ -1157,21 +1189,25 @@
               <h3>কোন package-এ কত advance?</h3>
               <p class="sub">Total price-এর ঠিক অর্ধেক advance, বাকি অর্ধেক delivery-র পরে।</p>
               <div class="advance-rows" id="advance-rows">
-                <div class="advance-row" data-package-row="Discord Setup — ৳499 থেকে">
-                  <span class="ar-name">Discord Setup</span><span class="ar-total">মোট ৳499 থেকে</span>
-                  <span class="ar-advance"><small>ADVANCE</small>৳250</span>
+                <div class="advance-row" data-package-row="Full Discord Server Setup — ৳150">
+                  <span class="ar-name">Full Discord Server Setup</span><span class="ar-total">মোট ৳150</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳75</span>
                 </div>
-                <div class="advance-row" data-package-row="Minecraft Setup — ৳999 থেকে">
-                  <span class="ar-name">Minecraft Setup</span><span class="ar-total">মোট ৳999 থেকে</span>
-                  <span class="ar-advance"><small>ADVANCE</small>৳500</span>
+                <div class="advance-row" data-package-row="Minecraft Server Setup — ৳250">
+                  <span class="ar-name">Minecraft Server Setup</span><span class="ar-total">মোট ৳250</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳125</span>
                 </div>
-                <div class="advance-row selected" data-package-row="Full Launch Bundle — ৳1,999 থেকে">
-                  <span class="ar-name">Full Launch Bundle</span><span class="ar-total">মোট ৳1,999 থেকে</span>
-                  <span class="ar-advance"><small>ADVANCE</small>৳1,000</span>
+                <div class="advance-row" data-package-row="Monthly Extra Care — ৳100/মাস">
+                  <span class="ar-name">Monthly Extra Care</span><span class="ar-total">মোট ৳100/মাস</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳50</span>
                 </div>
-                <div class="advance-row" data-package-row="Monthly Care — ৳499/মাস">
-                  <span class="ar-name">Monthly Care</span><span class="ar-total">মোট ৳499/মাস</span>
-                  <span class="ar-advance"><small>ADVANCE</small>৳250</span>
+                <div class="advance-row" data-package-row="Minecraft + Care Combo — ৳300">
+                  <span class="ar-name">Minecraft + Care Combo</span><span class="ar-total">মোট ৳300 (regular ৳350)</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳150</span>
+                </div>
+                <div class="advance-row selected" data-package-row="Full Combo Package — ৳400">
+                  <span class="ar-name">Full Combo Package ★</span><span class="ar-total">মোট ৳400 (regular ৳500, save ৳100)</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳200</span>
                 </div>
               </div>
               <p class="sub" style="margin-top:18px">Custom কাজের advance plan confirm-এর সময় ঠিক হবে। Advance পাঠানোর আগে অবশ্যই Discord-এ কথা বলে confirm করে নাও।</p>
@@ -1280,7 +1316,7 @@
             </details>
             <details class="faq">
               <summary>Payment কীভাবে করব?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-              <div class="a"><b>bKash Send Money</b> দিয়ে <b>50% advance</b> পাঠালে কাজ শুরু, বাকি <b>50% delivery-র পরে</b>। Payment-এর TrxID-টা order form-এ বসিয়ে দিলেই confirm হয়ে যাবে। Order confirm করার সময় total price পরিষ্কার করে বলে দেব — আগে থেকে confirm না করে কোনো charge নেই।</div>
+              <div class="a"><b>bKash Send Money</b> দিয়ে <b>50% advance</b> পাঠালে কাজ শুরু, বাকি <b>50% delivery-র পরে</b>। Payment-এর TrxID-টা order form-এ বসিয়ে দিলেই confirm হয়ে যাবে। Package গুলো: <b>Discord ৳150</b> (advance ৳75), <b>Minecraft ৳250</b> (advance ৳125), <b>Monthly Extra Care ৳100/মাস</b> (advance ৳50), <b>Minecraft + Care Combo ৳300</b> (advance ৳150), আর সব একসঙ্গে <b>Full Combo ৳400</b> (regular ৳500, save ৳100; advance ৳200)। আগে থেকে confirm না করে কোনো charge নেই।</div>
             </details>
             <details class="faq">
               <summary>কতদিন লাগবে?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -1324,16 +1360,17 @@
                 <div class="field">
                   <label for="f-package">কোন package চাও?</label>
                   <select id="f-package" name="package" required>
-                    <option value="Discord Setup — ৳499 থেকে">Discord Setup — ৳499 থেকে</option>
-                    <option value="Minecraft Setup — ৳999 থেকে">Minecraft Setup — ৳999 থেকে</option>
-                    <option value="Full Launch Bundle — ৳1,999 থেকে" selected>Full Launch Bundle — ৳1,999 থেকে (Best Value)</option>
-                    <option value="Monthly Care — ৳499/মাস">Monthly Care — ৳499/মাস</option>
+                    <option value="Full Discord Server Setup — ৳150">Full Discord Server Setup — ৳150</option>
+                    <option value="Minecraft Server Setup — ৳250">Minecraft Server Setup — ৳250</option>
+                    <option value="Monthly Extra Care — ৳100/মাস">Monthly Extra Care — ৳100/মাস</option>
+                    <option value="Minecraft + Care Combo — ৳300">Minecraft + Care Combo — ৳300 (regular ৳350)</option>
+                    <option value="Full Combo Package — ৳400" selected>Full Combo Package — ৳400 (regular ৳500, save ৳100) ★ Best Value</option>
                     <option value="Custom quote">Custom — আমার অন্য কিছু লাগবে</option>
                   </select>
                 </div>
                 <div class="advance-live" id="advance-live" aria-live="polite">
-                  <span class="al-item">মোট: <b id="advance-total">৳1,999 থেকে</b></span>
-                  <span class="al-item advance">bKash advance (50%): <b id="advance-amount">৳1,000</b></span>
+                  <span class="al-item">মোট: <b id="advance-total">৳400</b></span>
+                  <span class="al-item advance">bKash advance (50%): <b id="advance-amount">৳200</b></span>
                   <span class="al-item">বাকি 50% delivery-র পরে</span>
                 </div>
                 <div class="form-row">
@@ -1525,10 +1562,11 @@
         var BKASH_NUMBER = "+8801891669706"; // owner's bKash Personal number (Send Money)
 
         var PACKAGES = {
-          "Discord Setup — ৳499 থেকে": { amount: 499, advance: 250 },
-          "Minecraft Setup — ৳999 থেকে": { amount: 999, advance: 500 },
-          "Full Launch Bundle — ৳1,999 থেকে": { amount: 1999, advance: 1000 },
-          "Monthly Care — ৳499/মাস": { amount: 499, advance: 250 },
+          "Full Discord Server Setup — ৳150": { amount: 150, advance: 75 },
+          "Minecraft Server Setup — ৳250": { amount: 250, advance: 125 },
+          "Monthly Extra Care — ৳100/মাস": { amount: 100, advance: 50 },
+          "Minecraft + Care Combo — ৳300": { amount: 300, advance: 150 },
+          "Full Combo Package — ৳400": { amount: 400, advance: 200 },
           "Custom quote": { amount: null, advance: null }
         };
 
@@ -1631,7 +1669,7 @@
         function updateAdvance() {
           var info = PACKAGES[select.value] || { amount: null, advance: null };
           if (info.amount != null) {
-            $("advance-total").textContent = fmtTaka(info.amount) + (select.value.indexOf("/মাস") > -1 ? "/মাস" : " থেকে");
+            $("advance-total").textContent = fmtTaka(info.amount) + (select.value.indexOf("/মাস") > -1 ? "/মাস" : "");
             $("advance-amount").textContent = fmtTaka(info.advance);
           } else {
             $("advance-total").textContent = "plan অনুযায়ী";
@@ -2345,10 +2383,11 @@
             if (cmd === "/packages" || cmd === "/price") {
               return '<div class="embed cyan"><div class="embed-title">📦 Velora Studio — Packages</div>' +
                 '<div class="embed-fields">' +
-                '<div class="embed-field"><div class="k">Discord Setup</div><div class="v">৳499 থেকে · advance ৳250</div></div>' +
-                '<div class="embed-field"><div class="k">Minecraft Setup</div><div class="v">৳999 থেকে · advance ৳500</div></div>' +
-                '<div class="embed-field"><div class="k">Full Launch Bundle</div><div class="v">৳1,999 থেকে · advance ৳1,000</div></div>' +
-                '<div class="embed-field"><div class="k">Monthly Care</div><div class="v">৳499/মাস · advance ৳250</div></div>' +
+                '<div class="embed-field"><div class="k">Full Discord Setup</div><div class="v">৳150 · advance ৳75</div></div>' +
+                '<div class="embed-field"><div class="k">Minecraft Setup</div><div class="v">৳250 · advance ৳125</div></div>' +
+                '<div class="embed-field"><div class="k">Monthly Extra Care</div><div class="v">৳100/মাস · advance ৳50</div></div>' +
+                '<div class="embed-field"><div class="k">Minecraft + Care Combo</div><div class="v">৳300 (regular ৳350) · advance ৳150</div></div>' +
+                '<div class="embed-field"><div class="k">★ Full Combo Package</div><div class="v">৳400 (regular ৳500, save ৳100) · advance ৳200</div></div>' +
                 '</div><p class="embed-desc">সব package-এই <b>50% advance</b> দিয়ে কাজ শুরু, বাকি 50% delivery-র পরে। Delivery <b>24–72 ঘণ্টা</b>।</p>' +
                 '<div class="embed-actions"><a class="embed-btn primary" href="#packages">Packages দেখো</a></div></div>';
             }
@@ -2364,7 +2403,7 @@
               return '<div class="embed rose"><div class="embed-title">💳 Payment — bKash</div>' +
                 '<p class="embed-desc">bKash <b>Personal (Send Money)</b>:</p>' +
                 '<div class="dc-pay-num">+8801891669706</div>' +
-                '<p class="embed-desc">Advance: Discord ৳250 · Minecraft ৳500 · Full Bundle ৳1,000 · Monthly Care ৳250। Payment করে <b>TrxID</b>-টা order form-এ বসিয়ে দাও।</p>' +
+                '<p class="embed-desc">Advance: Discord ৳75 · Minecraft ৳125 · Monthly Extra Care ৳50 · Minecraft + Care Combo ৳150 · Full Combo ৳200। Payment করে <b>TrxID</b>-টা order form-এ বসিয়ে দাও।</p>' +
                 '<div class="embed-actions"><button class="embed-btn primary" type="button" data-copy-bkash><span>Number copy করো</span></button></div></div>';
             }
             if (cmd === "/help") {

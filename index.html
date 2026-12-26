@@ -1,42 +1,2398 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Velora Studio by Arnob — Minecraft &amp; Discord Server Setup</title>
-    <meta
-      name="description"
-      content="Done-for-you Minecraft and Discord server setup service for Bangladeshi gaming communities by Arnob."
-    />
-    <meta property="og:title" content="Velora Studio by Arnob" />
-    <meta
-      property="og:description"
-      content="Your Minecraft + Discord server, launch-ready. Roles, channels, plugins, anti-nuke, and bKash booking for BD gaming communities."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Velora Studio by Arnob — premium done-for-you Minecraft + Discord server setup for Bangladeshi gaming communities. Packages from ৳499." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%2322c55e'/%3E%3Crect x='3' y='3' width='26' height='9' rx='5' fill='%234ade80'/%3E%3Crect x='9' y='17' width='5' height='5' fill='%23052e16'/%3E%3Crect x='18' y='17' width='5' height='5' fill='%23052e16'/%3E%3C/svg%3E" />
+    <title>Velora Studio by Arnob — Minecraft + Discord Server Setup</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#09090d] text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-100">
-    <!-- Hidden static form definition so Netlify Forms detects fields at build time -->
-    <form name="server-setup-order" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="text" name="discord_username" />
-      <input type="email" name="email" />
-      <input type="text" name="package_id" />
-      <input type="text" name="package_name" />
-      <input type="text" name="total_bdt" />
-      <input type="text" name="advance_bdt" />
-      <input type="text" name="bkash_trx_id" />
-      <textarea name="message"></textarea>
-    </form>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070b12;
+        --bg-2: #0a101c;
+        --panel: #0e1626;
+        --panel-2: #111c31;
+        --line: #1e2c47;
+        --line-soft: #16223a;
+        --text: #e8eefc;
+        --muted: #9db0d0;
+        --faint: #6b7fa3;
+        --green: #3ddc6e;
+        --green-deep: #16a34a;
+        --cyan: #22d3ee;
+        --blurple: #7c5cfc;
+        --blurple-soft: #b79cff;
+        --amber: #fbbf24;
+        --radius: 16px;
+        --font-display: "Oxanium", "Hind Siliguri", system-ui, sans-serif;
+        --font-body: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -80px, rgba(124, 92, 252, 0.27), transparent 60%),
+          radial-gradient(760px 420px at -10% 240px, rgba(34, 211, 238, 0.12), transparent 60%),
+          radial-gradient(640px 460px at 12% 78%, rgba(217, 70, 239, 0.08), transparent 60%),
+          radial-gradient(700px 500px at 55% 115%, rgba(61, 220, 110, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 17px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      /* faint pixel grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(120, 150, 220, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(120, 150, 220, 0.045) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: linear-gradient(to bottom, black 0, black 55%, transparent 92%);
+        z-index: 0;
+      }
+      main, header.site, footer.site { position: relative; z-index: 1; }
+      .wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
+      h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; letter-spacing: 0.01em; }
+      p { margin: 0; }
+      a { color: var(--cyan); }
+      ::selection { background: rgba(61, 220, 110, 0.35); }
 
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+      /* ---------- header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(7, 11, 18, 0.78);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .nav { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
+      .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); min-height: 44px; }
+      .brand svg { flex: none; }
+      .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.06rem; line-height: 1.1; }
+      .brand-name small { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.66rem; letter-spacing: 0.14em; color: var(--blurple-soft); text-transform: uppercase; }
+      .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+      .nav-links a {
+        color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        padding: 10px 13px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--text); background: rgba(120, 150, 220, 0.1); }
+      .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #04150a; background: linear-gradient(180deg, #4ade80, var(--green-deep)); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-family: var(--font-display); font-weight: 700; font-size: 0.98rem;
+        padding: 13px 24px; min-height: 50px; border-radius: 12px; border: 1px solid transparent;
+        text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, #4ade80, var(--green-deep));
+        color: #04150a;
+        box-shadow: 0 4px 0 #14532d, 0 14px 30px rgba(34, 197, 94, 0.25);
+      }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #14532d, 0 18px 34px rgba(34, 197, 94, 0.32); }
+      .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #14532d; }
+      .btn-ghost { background: rgba(88, 101, 242, 0.14); color: #c3caff; border-color: rgba(88, 101, 242, 0.45); }
+      .btn-ghost:hover { background: rgba(88, 101, 242, 0.26); }
+      .btn-nav { padding: 10px 20px; min-height: 44px; margin-left: 8px; }
+      @media (max-width: 760px) {
+        .nav-links a:not(.btn) { display: none; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 64px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 48px; align-items: center; }
+      .status-pill {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+        color: var(--green); background: rgba(61, 220, 110, 0.1);
+        border: 1px solid rgba(61, 220, 110, 0.35); border-radius: 999px; padding: 7px 15px;
+      }
+      .status-pill .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 2s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.9rem); font-weight: 800; margin: 22px 0 18px; }
+      .hero h1 .mc { color: var(--green); }
+      .hero h1 .dc { color: var(--blurple-soft); }
+      .hero .lede { font-size: 1.13rem; color: var(--muted); max-width: 34em; }
+      .hero .lede strong { color: var(--text); }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+      .hero-note { margin-top: 16px; font-size: 0.92rem; color: var(--faint); }
+      .hero-note b { color: var(--muted); }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; max-width: 560px; }
+      .stat { background: rgba(14, 22, 38, 0.72); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; }
+      .stat .num { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1; }
+      .stat .num span { color: var(--cyan); }
+      .stat .lbl { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+      /* launch panel — styled like a Discord window */
+      .panel-window {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(120, 150, 220, 0.06), 0 0 90px rgba(88, 101, 242, 0.14);
+      }
+      .panel-bar { display: flex; align-items: center; gap: 8px; padding: 13px 18px; border-bottom: 1px solid var(--line-soft); background: rgba(7, 11, 18, 0.45); }
+      .panel-bar .sq { width: 11px; height: 11px; border-radius: 3px; }
+      .panel-bar .title { margin-left: 8px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+      .panel-bar .live { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #04150a; background: var(--green); border-radius: 6px; padding: 3px 9px; letter-spacing: 0.08em; }
+      .panel-body { display: grid; grid-template-columns: 174px 1fr; }
+      .panel-side { background: rgba(7, 11, 18, 0.5); border-right: 1px solid var(--line-soft); padding: 0 10px 12px; display: flex; flex-direction: column; }
+      .server-head { display: flex; align-items: center; gap: 8px; padding: 15px 8px 13px; margin: 0 -10px 8px; border-bottom: 1px solid var(--line-soft); font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; }
+      .server-head svg { margin-left: auto; color: var(--muted); flex: none; }
+      .panel-side .cat { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.13em; color: var(--faint); text-transform: uppercase; margin: 15px 6px 6px; display: flex; align-items: center; gap: 4px; }
+      .chan {
+        display: flex; align-items: center; gap: 6px; width: 100%; min-height: 38px;
+        padding: 7px 9px; border-radius: 8px; border: 1px solid transparent; background: none;
+        font-family: var(--font-body); font-size: 0.88rem; color: var(--muted); font-weight: 500;
+        white-space: nowrap; cursor: pointer; text-align: left; transition: background 0.13s ease, color 0.13s ease;
+      }
+      .chan .hash { color: var(--faint); font-family: var(--font-mono); font-size: 1rem; line-height: 1; }
+      .chan:hover { background: rgba(120, 150, 220, 0.1); color: var(--text); }
+      .chan:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+      .chan.active { background: rgba(88, 101, 242, 0.26); color: #fff; font-weight: 700; }
+      .chan.active .hash { color: var(--blurple-soft); }
+      .chan .badge { margin-left: auto; background: #f43f5e; color: #fff; font-size: 0.68rem; font-weight: 700; border-radius: 999px; padding: 0 7px; line-height: 1.55; }
+      .side-user { margin-top: auto; padding-top: 14px; }
+      .side-user-inner { display: flex; align-items: center; gap: 9px; background: rgba(7, 11, 18, 0.6); border: 1px solid var(--line-soft); border-radius: 11px; padding: 8px 11px; }
+      .side-user .who { min-width: 0; line-height: 1.25; }
+      .side-user .who b { display: block; font-size: 0.85rem; }
+      .side-user .who span { font-size: 0.72rem; color: var(--green); font-weight: 600; white-space: nowrap; }
+      .side-user .icons { margin-left: auto; display: flex; gap: 9px; color: var(--muted); }
+      .panel-main { display: flex; flex-direction: column; min-width: 0; background: rgba(13, 21, 38, 0.55); }
+      .chan-head { display: flex; align-items: center; gap: 8px; padding: 13px 18px; border-bottom: 1px solid var(--line-soft); min-height: 54px; }
+      .chan-head .hash { color: var(--faint); font-family: var(--font-mono); font-size: 1.25rem; line-height: 1; }
+      .chan-head .chan-name { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
+      .chan-head .divider { width: 1px; height: 22px; background: var(--line); flex: none; }
+      .chan-head .chan-topic { color: var(--muted); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .chan-head .head-icons { margin-left: auto; display: flex; gap: 14px; color: var(--muted); flex: none; }
+      @media (max-width: 1600px) { .chan-head .head-icons { display: none; } }
+      .dc-messages { height: 434px; overflow-y: auto; padding: 18px 18px 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+      .dc-messages::-webkit-scrollbar { width: 8px; }
+      .dc-messages::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+      .dc-pane { display: flex; flex-direction: column; gap: 20px; animation: paneIn 0.22s ease; }
+      .dc-pane[hidden] { display: none; }
+      @keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .date-divider { display: flex; align-items: center; gap: 12px; color: var(--faint); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+      .date-divider::before, .date-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+      .msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+      .avatar-dc { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; color: #fff; flex: none; }
+      .av-bot { background: linear-gradient(135deg, #5865f2, #7c5cfc); }
+      .av-owner { background: linear-gradient(135deg, #16a34a, #3ddc6e); color: #04150a; }
+      .av-rose { background: linear-gradient(135deg, #e11d48, #f472b6); }
+      .av-cyan { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+      .av-amber { background: linear-gradient(135deg, #d97706, #fbbf24); color: #451a03; }
+      .av-violet { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+      .av-you { background: linear-gradient(135deg, #0ea5e9, #3ddc6e); color: #04150a; }
+      .msg-body { min-width: 0; }
+      .msg-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; line-height: 1.3; }
+      .msg-head .name { font-weight: 700; font-size: 0.96rem; }
+      .name.c-bot { color: var(--blurple-soft); }
+      .name.c-owner { color: var(--green); }
+      .name.c-rose { color: #fda4af; }
+      .name.c-cyan { color: #67e8f9; }
+      .name.c-amber { color: #fcd34d; }
+      .name.c-violet { color: #d8b4fe; }
+      .bot-tag { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; background: #5865f2; color: #fff; border-radius: 5px; padding: 2px 6px; }
+      .role-tag { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 5px; padding: 1px 6px; }
+      .msg-head time { color: var(--faint); font-size: 0.74rem; }
+      .msg-text { color: #d7e1f5; font-size: 0.94rem; line-height: 1.55; margin-top: 2px; overflow-wrap: break-word; }
+      .msg-text code, .embed code { font-family: var(--font-mono); font-size: 0.85em; background: rgba(7, 11, 18, 0.75); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 7px; color: #a5f3fc; }
+      .mention { background: rgba(88, 101, 242, 0.32); color: #c3caff; border-radius: 5px; padding: 0 5px; font-weight: 600; }
+      .mention-chan { background: rgba(88, 101, 242, 0.22); color: #c3caff; border: none; border-radius: 5px; padding: 1px 6px; font: inherit; font-weight: 600; cursor: pointer; }
+      .mention-chan:hover { background: rgba(88, 101, 242, 0.45); color: #fff; }
+      .embed { margin-top: 9px; background: rgba(7, 11, 18, 0.58); border: 1px solid var(--line-soft); border-left: 4px solid var(--blurple); border-radius: 9px; padding: 15px 16px; max-width: 500px; }
+      .embed.green { border-left-color: var(--green); }
+      .embed.amber { border-left-color: var(--amber); }
+      .embed.cyan { border-left-color: var(--cyan); }
+      .embed.rose { border-left-color: #f43f5e; }
+      .embed-title { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; line-height: 1.3; }
+      .embed-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.58; margin-top: 7px; }
+      .embed-desc b { color: var(--text); }
+      .embed-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 14px; }
+      .embed-field .k { font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--faint); }
+      .embed-field .v { font-weight: 700; font-size: 0.93rem; margin-top: 2px; }
+      .embed-foot { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: 0.78rem; font-weight: 600; }
+      .dc-check { list-style: none; margin: 13px 0 0; padding: 0; display: grid; gap: 8px; }
+      .dc-check li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 0.92rem; }
+      .dc-check .tick { flex: none; width: 20px; height: 20px; border-radius: 6px; background: rgba(61, 220, 110, 0.16); border: 1.5px solid rgba(61, 220, 110, 0.6); display: grid; place-items: center; color: var(--green); margin-top: 1px; }
+      .rules-list { list-style: none; counter-reset: rule; margin: 13px 0 0; padding: 0; display: grid; gap: 11px; }
+      .rules-list li { counter-increment: rule; display: flex; gap: 11px; align-items: flex-start; font-size: 0.93rem; line-height: 1.55; color: #d7e1f5; }
+      .rules-list li::before { content: counter(rule); flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.45); margin-top: 1px; }
+      .rules-list b { color: #fff; }
+      .reactions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+      .reaction { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 11px; border-radius: 9px; border: 1px solid var(--line); background: rgba(7, 11, 18, 0.5); color: var(--muted); font-family: var(--font-body); font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: background 0.13s ease, border-color 0.13s ease; }
+      .reaction:hover { border-color: var(--blurple-soft); }
+      .reaction.on { background: rgba(88, 101, 242, 0.3); border-color: #5865f2; color: #fff; }
+      .embed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+      .embed-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid transparent; font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; cursor: pointer; text-decoration: none; }
+      .embed-btn.primary { background: #5865f2; color: #fff; }
+      .embed-btn.primary:hover { background: #4752c4; }
+      .embed-btn.success { background: var(--green-deep); color: #ecfdf5; }
+      .embed-btn.success:hover { background: #15803d; }
+      .embed-btn[disabled] { opacity: 0.65; cursor: default; }
+      .log-lines { margin-top: 12px; background: rgba(3, 6, 12, 0.72); border: 1px solid var(--line-soft); border-radius: 9px; padding: 12px 14px; display: grid; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.55; color: #b8c6e2; overflow-wrap: anywhere; }
+      .log-lines .t { color: var(--faint); }
+      .log-lines .ok { color: var(--green); font-weight: 700; }
+      .log-lines .warn { color: var(--amber); font-weight: 700; }
+      .media-card { margin-top: 9px; max-width: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+      .media-scene { height: 158px; position: relative; background:
+        linear-gradient(to bottom, #7dd3fc 0 52%, #4ade80 52% 68%, #16a34a 68% 82%, #14532d 82% 100%); }
+      .media-scene::before { content: ""; position: absolute; inset: 0; background:
+        repeating-linear-gradient(90deg, rgba(7, 11, 18, 0.13) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(to bottom, rgba(7, 11, 18, 0.1) 0 2px, transparent 2px 26px); }
+      .media-scene .sun { position: absolute; top: 16px; right: 22px; width: 34px; height: 34px; background: #fde68a; box-shadow: 0 0 26px rgba(253, 230, 138, 0.85); }
+      .media-scene .build { position: absolute; left: 34px; bottom: 34px; width: 74px; height: 62px; background: linear-gradient(to bottom, #92400e 0 22%, #b45309 22% 100%); box-shadow: 84px 14px 0 -8px #78350f, 148px 26px 0 -16px #92400e; }
+      .media-scene .build::before { content: ""; position: absolute; left: 12px; top: 24px; width: 16px; height: 16px; background: #fde68a; box-shadow: 34px 0 0 #fde68a; }
+      .media-scene.sunset { background: linear-gradient(to bottom, #312e81 0 34%, #be185d 52%, #f59e0b 66%, #14532d 66% 84%, #052e16 84% 100%); }
+      .media-scene .play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; border: none; background: rgba(7, 11, 18, 0.72); color: #fff; display: grid; place-items: center; cursor: pointer; }
+      .media-scene .play:hover { background: rgba(88, 101, 242, 0.9); }
+      .media-cap { background: rgba(7, 11, 18, 0.72); padding: 10px 14px; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+      .xp-bar { height: 11px; border-radius: 999px; background: rgba(120, 150, 220, 0.16); margin-top: 12px; overflow: hidden; }
+      .xp-bar i { display: block; height: 100%; width: 68%; border-radius: 999px; background: linear-gradient(90deg, var(--blurple), var(--cyan)); }
+      .typing { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+      .typing .dots { display: inline-flex; gap: 4px; }
+      .typing .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: typeBounce 1s ease-in-out infinite; }
+      .typing .dots i:nth-child(2) { animation-delay: 0.15s; }
+      .typing .dots i:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes typeBounce { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-4px); opacity: 1; } }
+      .dc-input-wrap { padding: 10px 16px 16px; }
+      .dc-input { display: flex; align-items: center; gap: 6px; background: rgba(7, 11, 18, 0.72); border: 1.5px solid var(--line); border-radius: 13px; padding: 4px 6px 4px 8px; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+      .dc-input:focus-within { border-color: var(--blurple); box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.22); }
+      .dc-input .plus { flex: none; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(120, 150, 220, 0.16); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+      .dc-input input { flex: 1; min-width: 0; min-height: 44px; background: none; border: none; outline: none; color: var(--text); font-family: var(--font-body); font-size: 0.97rem; padding: 8px 6px; }
+      .dc-input input::placeholder { color: var(--faint); }
+      .dc-send { flex: none; width: 44px; height: 44px; border-radius: 11px; border: none; background: #5865f2; color: #fff; display: grid; place-items: center; cursor: pointer; }
+      .dc-send:hover { background: #4752c4; }
+      .dc-locked { display: flex; align-items: center; gap: 10px; background: rgba(7, 11, 18, 0.55); border: 1.5px dashed var(--line); border-radius: 13px; padding: 13px 16px; color: var(--faint); font-size: 0.9rem; font-weight: 600; min-height: 54px; }
+      .dc-locked svg { flex: none; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .panel-foot { padding: 15px 24px; border-top: 1px solid var(--line-soft); background: rgba(7, 11, 18, 0.45); font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+      .panel-foot b { color: var(--green); }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 72px 0 8px; }
+      .sec-head { max-width: 44em; margin-bottom: 36px; }
+      .sec-head .kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+      .sec-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; margin-top: 10px; }
+      .sec-head p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+      .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .svc {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 28px 26px;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      .svc:hover { border-color: var(--line); transform: translateY(-3px); }
+      .svc .icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; }
+      .svc.discord .icon { background: rgba(88, 101, 242, 0.18); color: var(--blurple-soft); border: 1px solid rgba(88, 101, 242, 0.4); }
+      .svc.minecraft .icon { background: rgba(61, 220, 110, 0.13); color: var(--green); border: 1px solid rgba(61, 220, 110, 0.4); }
+      .svc.care .icon { background: rgba(34, 211, 238, 0.12); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.38); }
+      .svc h3 { font-size: 1.28rem; font-weight: 700; }
+      .svc .bn { color: var(--muted); margin-top: 7px; font-size: 0.98rem; }
+      .svc ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; }
+      .svc li { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 0.98rem; }
+      .svc li svg { flex: none; margin-top: 5px; }
+      .svc.discord li svg { color: var(--blurple-soft); }
+      .svc.minecraft li svg { color: var(--green); }
+      .svc.care li svg { color: var(--cyan); }
+
+      /* ---------- packages ---------- */
+      .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+      .pkg {
+        position: relative; display: flex; flex-direction: column;
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 28px 24px 24px;
+      }
+      .pkg.best {
+        border: 1.5px solid rgba(61, 220, 110, 0.65);
+        background: linear-gradient(180deg, rgba(61, 220, 110, 0.1), var(--panel) 55%);
+        box-shadow: 0 22px 50px rgba(34, 197, 94, 0.16);
+      }
+      .pkg .best-tag {
+        position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+        font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+        background: var(--green); color: #04150a; padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+      }
+      .pkg .pkg-name { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      .pkg.best .pkg-name { color: var(--green); }
+      .pkg h3 { font-size: 1.3rem; font-weight: 700; margin-top: 8px; }
+      .pkg .price { font-family: var(--font-display); font-weight: 800; font-size: 2.15rem; line-height: 1.05; margin-top: 16px; }
+      .pkg .price small { font-size: 0.95rem; font-weight: 600; color: var(--muted); font-family: var(--font-body); }
+      .pkg .from { color: var(--faint); font-size: 0.9rem; }
+      .pkg ul { list-style: none; margin: 20px 0 26px; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; flex: 1; }
+      .pkg li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.97rem; font-weight: 500; }
+      .pkg li svg { flex: none; margin-top: 5px; color: var(--green); }
+      .pkg .btn { width: 100%; }
+      .btn-outline { background: transparent; color: var(--text); border-color: var(--line); }
+      .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+      .pay-note {
+        margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+        background: rgba(251, 191, 36, 0.07); border: 1px solid rgba(251, 191, 36, 0.3);
+        border-radius: 14px; padding: 16px 20px; font-size: 1rem;
+      }
+      .pay-note .amt { font-family: var(--font-mono); font-weight: 700; color: var(--amber); font-size: 0.85rem; letter-spacing: 0.05em; }
+
+      /* ---------- process ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+      .step { position: relative; background: rgba(14, 22, 38, 0.66); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 26px 24px; }
+      .step .n {
+        font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem;
+        width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+        background: rgba(34, 211, 238, 0.12); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35);
+        margin-bottom: 16px;
+      }
+      .step h3 { font-size: 1.14rem; font-weight: 700; }
+      .step p { color: var(--muted); font-size: 0.97rem; margin-top: 7px; }
+      .step .when { display: inline-block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--green); background: rgba(61, 220, 110, 0.1); border: 1px solid rgba(61, 220, 110, 0.32); border-radius: 999px; padding: 3px 11px; }
+
+      /* ---------- work ---------- */
+      .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .work { border-radius: var(--radius); border: 1px solid var(--line-soft); overflow: hidden; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+      .work .work-top { padding: 26px 28px 0; display: flex; align-items: flex-start; gap: 16px; }
+      .work .avatar { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; }
+      .work.bv .avatar { background: linear-gradient(135deg, #14532d, #22c55e); color: #ecfdf5; }
+      .work.sn .avatar { background: linear-gradient(135deg, #1e3a8a, #5865f2); color: #eef2ff; }
+      .work h3 { font-size: 1.32rem; font-weight: 700; }
+      .work .role { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+      .work.bv .role { color: var(--green); }
+      .work.sn .role { color: var(--blurple-soft); }
+      .work .desc { padding: 16px 28px 0; color: var(--muted); }
+      .work .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-soft); border-top: 1px solid var(--line-soft); margin-top: 24px; }
+      .work .metric { background: rgba(7, 11, 18, 0.55); padding: 16px 18px; }
+      .work .metric .v { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1; }
+      .work .metric .k { font-size: 0.83rem; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+      .work .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 28px 26px; }
+      .chip { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: rgba(7, 11, 18, 0.4); }
+
+      /* ---------- faq ---------- */
+      .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      details.faq { background: rgba(14, 22, 38, 0.66); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
+      details.faq summary {
+        cursor: pointer; list-style: none; padding: 19px 22px; min-height: 56px;
+        font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+        display: flex; align-items: center; gap: 14px;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary .plus { margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(88, 101, 242, 0.16); color: var(--blurple-soft); transition: transform 0.2s ease; }
+      details.faq[open] summary .plus { transform: rotate(45deg); }
+      details.faq .a { padding: 0 22px 20px; color: var(--muted); }
+      details.faq .a b { color: var(--text); }
+
+      /* ---------- order ---------- */
+      .order-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: start; }
+      .form-card {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 20px; padding: 32px;
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+      }
+      .form-card h3 { font-size: 1.45rem; font-weight: 800; }
+      .form-card .form-sub { color: var(--muted); margin-top: 8px; }
+      form.order { margin-top: 26px; display: grid; gap: 18px; }
+      .field label { display: block; font-weight: 700; font-size: 0.96rem; margin-bottom: 8px; }
+      .field label .opt { color: var(--faint); font-weight: 500; }
+      .field input, .field select, .field textarea {
+        width: 100%; min-height: 52px; padding: 13px 16px;
+        background: rgba(7, 11, 18, 0.65); color: var(--text);
+        border: 1.5px solid var(--line); border-radius: 12px;
+        font-family: var(--font-body); font-size: 1.02rem; outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .field textarea { min-height: 118px; resize: vertical; line-height: 1.55; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        border-color: var(--green); box-shadow: 0 0 0 3px rgba(61, 220, 110, 0.18);
+      }
+      .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+      .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239db0d0' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; cursor: pointer; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .submit-btn { width: 100%; font-size: 1.05rem; padding: 16px 24px; }
+      .submit-btn[disabled] { opacity: 0.65; cursor: wait; transform: none; }
+      .form-fine { font-size: 0.92rem; color: var(--faint); text-align: center; }
+      .form-msg { display: none; border-radius: 12px; padding: 16px 18px; font-weight: 600; }
+      .form-msg.ok { display: block; background: rgba(61, 220, 110, 0.12); border: 1px solid rgba(61, 220, 110, 0.45); color: #bbf7d0; }
+      .form-msg.err { display: block; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; }
+      .hidden-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+      .contact-stack { display: grid; gap: 16px; }
+      .contact-card { background: rgba(14, 22, 38, 0.66); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 24px; }
+      .contact-card h3 { font-size: 1.18rem; font-weight: 700; }
+      .contact-card p { color: var(--muted); margin-top: 7px; font-size: 0.98rem; }
+      .contact-row {
+        display: flex; align-items: center; gap: 14px; margin-top: 18px;
+        background: rgba(7, 11, 18, 0.6); border: 1px solid var(--line); border-radius: 13px; padding: 12px 12px 12px 18px;
+      }
+      .contact-row .who { min-width: 0; }
+      .contact-row .plat { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--faint); }
+      .contact-row .handle { font-family: var(--font-mono); font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .contact-row .spacer { flex: 1; }
+      .mini-btn {
+        flex: none; display: inline-flex; align-items: center; gap: 7px;
+        font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+        min-height: 44px; padding: 10px 17px; border-radius: 10px; cursor: pointer; text-decoration: none;
+        border: 1px solid rgba(88, 101, 242, 0.5); background: rgba(88, 101, 242, 0.16); color: #c3caff;
+        transition: background 0.15s ease;
+      }
+      .mini-btn:hover { background: rgba(88, 101, 242, 0.3); }
+      .mini-btn.ig { border-color: rgba(244, 114, 182, 0.45); background: rgba(244, 114, 182, 0.12); color: #fbcfe8; }
+      .mini-btn.ig:hover { background: rgba(244, 114, 182, 0.24); }
+      .assure { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 13px; }
+      .assure li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+      .assure li svg { flex: none; margin-top: 4px; color: var(--green); }
+      .assure li span { color: var(--muted); }
+      .assure li b { color: var(--text); }
+
+      footer.site { margin-top: 84px; border-top: 1px solid var(--line-soft); background: rgba(7, 11, 18, 0.6); }
+      .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 30px 0 38px; color: var(--muted); font-size: 0.95rem; }
+      .foot .brand-mini { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; color: var(--text); }
+      .foot .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+      .foot a { color: var(--muted); text-decoration: none; padding: 8px 2px; min-height: 36px; display: inline-flex; align-items: center; }
+      .foot a:hover { color: var(--cyan); }
+
+      /* ---------- auth / admin nav ---------- */
+      .btn-login { background: rgba(124, 92, 252, 0.16); color: #d6c8ff; border-color: rgba(124, 92, 252, 0.55); }
+      .btn-login:hover { background: rgba(124, 92, 252, 0.3); }
+      .btn-admin { background: rgba(251, 191, 36, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.55); }
+      .btn-admin:hover { background: rgba(251, 191, 36, 0.26); }
+      .btn-login .avatar-dot { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--blurple), var(--cyan)); color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 800; flex: none; }
+      [hidden] { display: none !important; }
+
+      /* ---------- bKash payment ---------- */
+      .bkash-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: stretch; }
+      .bkash-card { background: linear-gradient(180deg, rgba(226, 19, 110, 0.1), var(--panel) 58%); border: 1px solid rgba(226, 19, 110, 0.42); border-radius: var(--radius); padding: 28px 26px; }
+      .bkash-card h3 { font-size: 1.3rem; font-weight: 700; }
+      .bkash-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: #fff; background: #e2136e; border-radius: 999px; padding: 4px 13px; margin-bottom: 14px; }
+      .bkash-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 13px; counter-reset: bk; }
+      .bkash-steps li { display: flex; gap: 13px; align-items: flex-start; font-weight: 500; }
+      .bkash-steps li::before { counter-increment: bk; content: counter(bk); flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; background: rgba(226, 19, 110, 0.16); color: #f9a8c9; border: 1px solid rgba(226, 19, 110, 0.45); }
+      .bkash-steps b { color: var(--text); }
+      .bkash-steps span { color: var(--muted); }
+      .bkash-box { margin-top: 22px; background: rgba(7, 11, 18, 0.62); border: 1px dashed rgba(226, 19, 110, 0.55); border-radius: 14px; padding: 18px; }
+      .bkash-box .bk-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--faint); }
+      .bkash-box .bk-number { font-family: var(--font-mono); font-weight: 700; font-size: clamp(1.35rem, 4vw, 1.8rem); letter-spacing: 0.04em; margin-top: 6px; word-break: break-all; }
+      .bkash-box .bk-note { color: var(--muted); margin-top: 6px; font-size: 0.98rem; }
+      .bkash-box .bk-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+      .mini-btn.bk { border-color: rgba(226, 19, 110, 0.55); background: rgba(226, 19, 110, 0.16); color: #fbcfe8; }
+      .mini-btn.bk:hover { background: rgba(226, 19, 110, 0.3); }
+      .advance-table { background: rgba(14, 22, 38, 0.66); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 28px 26px; }
+      .advance-table h3 { font-size: 1.3rem; font-weight: 700; }
+      .advance-table .sub { color: var(--muted); margin-top: 7px; font-size: 0.98rem; }
+      .advance-rows { margin-top: 20px; display: grid; gap: 10px; }
+      .advance-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(7, 11, 18, 0.55); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 16px; transition: border-color 0.15s ease; }
+      .advance-row.selected { border-color: rgba(61, 220, 110, 0.65); background: rgba(61, 220, 110, 0.07); }
+      .advance-row .ar-name { font-weight: 700; }
+      .advance-row .ar-total { color: var(--muted); font-size: 0.94rem; }
+      .advance-row .ar-advance { margin-left: auto; font-family: var(--font-mono); font-weight: 700; color: #f9a8c9; white-space: nowrap; }
+      .advance-row .ar-advance small { display: block; text-align: right; font-size: 0.66rem; letter-spacing: 0.1em; color: var(--faint); }
+      .advance-live { background: rgba(61, 220, 110, 0.08); border: 1px solid rgba(61, 220, 110, 0.4); border-radius: 13px; padding: 15px 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+      .advance-live .al-item { font-size: 0.98rem; color: var(--muted); }
+      .advance-live .al-item b { color: var(--text); font-family: var(--font-mono); }
+      .advance-live .al-item.advance b { color: var(--green); font-size: 1.12rem; }
+      .bkash-compact { margin-top: 0; }
+
+      /* ---------- login modal ---------- */
+      .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(3, 6, 12, 0.78); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 18px; overflow-y: auto; }
+      .modal-card { width: min(440px, 100%); background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); position: relative; }
+      .modal-card h3 { font-size: 1.45rem; font-weight: 800; padding-right: 40px; }
+      .modal-card .modal-sub { color: var(--muted); margin-top: 8px; font-size: 0.99rem; }
+      .modal-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--line); background: rgba(7, 11, 18, 0.55); color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 1.15rem; }
+      .modal-close:hover { color: var(--text); border-color: var(--cyan); }
+      .modal-form { margin-top: 22px; display: grid; gap: 16px; }
+      .otp-input { text-align: center; font-family: var(--font-mono) !important; font-size: 1.6rem !important; font-weight: 700; letter-spacing: 0.42em; }
+      .modal-msg { display: none; border-radius: 12px; padding: 14px 16px; font-weight: 600; font-size: 0.98rem; }
+      .modal-msg.ok { display: block; background: rgba(61, 220, 110, 0.12); border: 1px solid rgba(61, 220, 110, 0.45); color: #bbf7d0; }
+      .modal-msg.err { display: block; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.45); color: #fecdd3; }
+      .modal-msg.info { display: block; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.42); color: #cffafe; }
+      .link-btn { background: none; border: none; color: var(--cyan); font-family: var(--font-body); font-weight: 700; font-size: 0.98rem; cursor: pointer; padding: 10px 6px; min-height: 44px; }
+      .link-btn[disabled] { color: var(--faint); cursor: not-allowed; }
+      .modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+      .logged-email { font-family: var(--font-mono); font-weight: 700; word-break: break-all; background: rgba(7, 11, 18, 0.6); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 20px; }
+
+      /* ---------- admin panel ---------- */
+      .admin-overlay { position: fixed; inset: 0; z-index: 110; background: var(--bg); overflow-y: auto; padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      .admin-inner { width: min(1140px, 100% - 40px); margin-inline: auto; padding: 26px 0 60px; }
+      .admin-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+      .admin-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; }
+      .admin-head .admin-sub { color: var(--muted); width: 100%; margin-top: -6px; }
+      .admin-head .spacer { flex: 1; }
+      .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+      .admin-stat { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; }
+      .admin-stat .num { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+      .admin-stat .lbl { color: var(--muted); font-size: 0.88rem; margin-top: 7px; }
+      .admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .admin-tab { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; min-height: 48px; padding: 11px 20px; border-radius: 12px; border: 1px solid var(--line); background: rgba(14, 22, 38, 0.7); color: var(--muted); cursor: pointer; }
+      .admin-tab.active { background: rgba(61, 220, 110, 0.14); border-color: rgba(61, 220, 110, 0.55); color: var(--green); }
+      .admin-body { margin-top: 20px; display: grid; gap: 14px; }
+      .admin-empty { background: rgba(14, 22, 38, 0.66); border: 1px dashed var(--line); border-radius: 14px; padding: 30px 24px; color: var(--muted); text-align: center; font-weight: 600; }
+      .order-item, .event-item { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px 22px; }
+      .order-item .oi-head, .event-item .ei-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+      .order-item .oi-name { font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; }
+      .oi-pkg { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 999px; padding: 3px 11px; }
+      .oi-date, .ei-date { margin-left: auto; color: var(--faint); font-size: 0.88rem; font-family: var(--font-mono); }
+      .oi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 20px; margin-top: 15px; }
+      .oi-field .k { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+      .oi-field .v { font-weight: 600; word-break: break-word; }
+      .oi-msg { margin-top: 14px; color: var(--muted); background: rgba(7, 11, 18, 0.5); border-radius: 10px; padding: 13px 15px; white-space: pre-wrap; word-break: break-word; }
+      .oi-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+      .oi-status label { font-weight: 700; font-size: 0.94rem; }
+      .oi-status select { min-height: 48px; padding: 10px 40px 10px 14px; background: rgba(7, 11, 18, 0.65); color: var(--text); border: 1.5px solid var(--line); border-radius: 11px; font-family: var(--font-body); font-weight: 600; font-size: 1rem; cursor: pointer; }
+      .status-pill-sm { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; border-radius: 999px; padding: 3px 11px; border: 1px solid var(--line); color: var(--muted); }
+      .status-pill-sm.pending { color: var(--amber); border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); }
+      .status-pill-sm.done { color: var(--green); border-color: rgba(61, 220, 110, 0.5); background: rgba(61, 220, 110, 0.1); }
+      .status-pill-sm.cancelled { color: #fda4af; border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.1); }
+      .ei-type { font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; color: var(--blurple-soft); }
+      .ei-meta { color: var(--muted); font-size: 0.95rem; margin-top: 8px; word-break: break-word; }
+      .ei-meta b { color: var(--text); }
+      .interest-row { background: rgba(14, 22, 38, 0.66); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px 20px; }
+      .interest-row .ir-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+      .interest-row .ir-name { font-weight: 700; }
+      .interest-row .ir-count { margin-left: auto; font-family: var(--font-mono); font-weight: 700; color: var(--green); }
+      .interest-bar { height: 12px; border-radius: 999px; background: rgba(120, 150, 220, 0.14); margin-top: 12px; overflow: hidden; }
+      .interest-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blurple), var(--green)); min-width: 4px; }
+      .interest-row .ir-detail { color: var(--faint); font-size: 0.9rem; margin-top: 8px; font-family: var(--font-mono); }
+      .privacy-line { width: 100%; color: var(--faint); font-size: 0.88rem; }
+      @media (max-width: 900px) {
+        .bkash-grid { grid-template-columns: 1fr; }
+        .admin-stats { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 560px) {
+        .admin-inner { width: calc(100% - 32px); }
+        .oi-date, .ei-date { margin-left: 0; width: 100%; }
+        .modal-card { padding: 26px 20px; }
+        .btn-nav { padding: 10px 13px; margin-left: 4px; font-size: 0.9rem; }
+        .brand-name { font-size: 0.98rem; }
+        .nav { gap: 8px; }
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 1020px) {
+        .cards-4 { grid-template-columns: repeat(2, 1fr); }
+        .pkg.best { order: -1; }
+        .steps { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+        .cards-3, .cards-2, .faq-grid, .order-grid { grid-template-columns: 1fr; }
+        .hero { padding-top: 44px; }
+      }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        .wrap { width: calc(100% - 32px); }
+        .cards-4, .steps, .form-row { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+        .stat { padding: 13px 12px; }
+        .stat .num { font-size: 1.3rem; }
+        .stat .lbl { font-size: 0.76rem; }
+        .panel-body { grid-template-columns: 1fr; }
+        .panel-side { flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 14px; border-right: none; border-bottom: 1px solid var(--line-soft); }
+        .server-head, .panel-side .cat, .side-user { display: none; }
+        .chan { width: auto; min-height: 42px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; }
+        .chan.active { border-color: #5865f2; }
+        .chan .badge { margin-left: 2px; }
+        .dc-messages { height: 392px; padding: 16px 14px 6px; }
+        .chan-head { padding: 12px 14px; }
+        .chan-head .divider, .chan-head .chan-topic { display: none; }
+        .dc-input-wrap { padding: 8px 12px 14px; }
+        .msg { grid-template-columns: 36px 1fr; gap: 10px; }
+        .avatar-dc { width: 36px; height: 36px; }
+        .hero-ctas .btn { flex: 1 1 auto; }
+        .form-card { padding: 24px 20px; }
+        section.block { padding-top: 56px; }
+        .work .metrics { grid-template-columns: repeat(3, 1fr); }
+        .work .metric { padding: 14px 13px; }
+        .work .metric .v { font-size: 1.18rem; }
+        .brand-name small { display: none; }
+        .contact-row { padding-left: 14px; gap: 10px; }
+        .contact-row .handle { font-size: 0.94rem; }
+        .mini-btn { padding: 10px 13px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .status-pill .dot { animation: none; }
+        .dc-pane, .typing .dots i { animation: none; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="Velora Studio by Arnob — home">
+          <svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#166534"/><rect x="2" y="2" width="28" height="10" rx="6" fill="#22c55e"/><rect x="6" y="8" width="5" height="5" fill="#4ade80"/><rect x="14" y="5" width="4" height="4" fill="#86efac"/><rect x="22" y="9" width="4" height="4" fill="#4ade80"/><rect x="8" y="18" width="5" height="5" fill="#052e16"/><rect x="19" y="18" width="5" height="5" fill="#052e16"/><rect x="13" y="25" width="6" height="3" fill="#052e16"/></svg>
+          <span class="brand-name">Velora Studio<small>by Arnob · Minecraft + Discord Setup</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#packages">Packages</a>
+          <a href="#work">Recent Work</a>
+          <a href="#faq">FAQ</a>
+          <button class="btn btn-login btn-nav" type="button" id="login-btn">Login</button>
+          <button class="btn btn-admin btn-nav" type="button" id="admin-btn" hidden>Admin</button>
+          <a class="btn btn-primary btn-nav" href="#order">Order Now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="status-pill"><span class="dot"></span> NOW TAKING NEW SERVERS · BANGLADESH</span>
+            <h1>Your <span class="mc">Minecraft</span> + <span class="dc">Discord</span> server, launch-ready.</h1>
+            <p class="lede">
+              Hosting কেনা সহজ — কিন্তু channel, role, permission, plugin আর anti-nuke ঠিকমতো setup করাটাই আসল ঝামেলা।
+              <strong>ওই পুরো কাজটাই আমি করে দিই</strong>, যাতে তুমি শুধু member invite করে launch করতে পারো।
+              Bangladeshi Minecraft owner, gaming creator আর ছোট community-দের জন্য done-for-you setup।
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#packages">Packages দেখো — ৳499 থেকে
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#work">আমার আগের কাজ দেখো</a>
+            </div>
+            <p class="hero-note">কাজ শুরুর আগে <b>50% advance</b>, বাকি <b>50% delivery-র পরে</b>। কোনো লুকানো charge নেই।</p>
+            <div class="stats">
+              <div class="stat"><div class="num">48</div><div class="lbl">channels সাম্প্রতিক এক build-এ</div></div>
+              <div class="stat"><div class="num">47</div><div class="lbl">roles configured ও tested</div></div>
+              <div class="stat"><div class="num">24–72<span>h</span></div><div class="lbl">typical delivery time</div></div>
+            </div>
+          </div>
+
+          <div class="panel-window" id="dc-preview" aria-label="Interactive Discord server preview">
+            <div class="panel-bar">
+              <span class="sq" style="background:#f43f5e"></span>
+              <span class="sq" style="background:#fbbf24"></span>
+              <span class="sq" style="background:#3ddc6e"></span>
+              <span class="title" id="dc-bar-title">your-server · #announcements</span>
+              <span class="live">READY</span>
+            </div>
+            <div class="panel-body">
+              <div class="panel-side">
+                <div class="server-head">Your Server
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Welcome</div>
+                <button class="chan active" type="button" data-channel="announcements" data-topic="সব বড় update এখানে" data-locked="1" aria-pressed="true"><span class="hash">#</span>announcements</button>
+                <button class="chan" type="button" data-channel="rules" data-topic="Member হওয়ার আগে পড়ো" data-locked="1" aria-pressed="false"><span class="hash">#</span>rules</button>
+                <button class="chan" type="button" data-channel="welcome" data-topic="নতুন member-দের শুরু" data-locked="1" aria-pressed="false"><span class="hash">#</span>welcome</button>
+                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Community</div>
+                <button class="chan" type="button" data-channel="general" data-topic="সবার আড্ডা আর chat" aria-pressed="false"><span class="hash">#</span>general<span class="badge">3</span></button>
+                <button class="chan" type="button" data-channel="media" data-topic="Screenshot ও build showcase" aria-pressed="false"><span class="hash">#</span>media</button>
+                <button class="chan" type="button" data-channel="bot-commands" data-topic="Bot command এখানে use করো" aria-pressed="false"><span class="hash">#</span>bot-commands</button>
+                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Support</div>
+                <button class="chan" type="button" data-channel="support-tickets" data-topic="Help লাগলে ticket খোলো" aria-pressed="false"><span class="hash">#</span>support-tickets</button>
+                <div class="cat"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Staff</div>
+                <button class="chan" type="button" data-channel="mod-logs" data-topic="Staff only · automod log" data-locked="1" aria-pressed="false"><span class="hash">#</span>mod-logs</button>
+                <button class="chan" type="button" data-channel="staff-chat" data-topic="Staff only · coordination" aria-pressed="false"><span class="hash">#</span>staff-chat</button>
+                <div class="side-user">
+                  <div class="side-user-inner">
+                    <span class="avatar-dc av-you" style="width:34px;height:34px;font-size:0.85rem">Y</span>
+                    <span class="who"><b>You</b><span>● Online</span></span>
+                    <span class="icons" aria-hidden="true">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-main">
+                <div class="chan-head">
+                  <span class="hash">#</span>
+                  <span class="chan-name" id="dc-chan-name">announcements</span>
+                  <span class="divider" aria-hidden="true"></span>
+                  <span class="chan-topic" id="dc-chan-topic">সব বড় update এখানে</span>
+                  <span class="head-icons" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                </div>
+
+                <div class="dc-messages" id="dc-messages">
+                  <!-- #announcements -->
+                  <div class="dc-pane" data-pane="announcements">
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 7:30 PM</time></div>
+                        <p class="msg-text"><span class="mention">@everyone</span> Server launch-এর জন্য ready! 🎉</p>
+                        <div class="embed green">
+                          <div class="embed-title">🚀 Server Launch Announcement</div>
+                          <p class="embed-desc">Channel, role, permission আর security — <b>সব setup ও test করা শেষ</b>। এখন শুধু member invite করলেই launch।</p>
+                          <ul class="dc-check">
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Announcements, rules ও welcome flow</li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Roles ও permissions tested</li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Anti-nuke (Wick) + automod active</li>
+                            <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Minecraft ranks, plugins ও backup plan</li>
+                          </ul>
+                          <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Delivery</div><div class="v">24–72 hours</div></div>
+                            <div class="embed-field"><div class="k">Handover</div><div class="v">Checklist সহ</div></div>
+                          </div>
+                          <div class="embed-foot">Velora Studio · setup complete</div>
+                        </div>
+                        <div class="reactions">
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🔥</span><span class="r-count">24</span></button>
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">❤️</span><span class="r-count">18</span></button>
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🎉</span><span class="r-count">12</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-owner">A</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 7:32 PM</time></div>
+                        <p class="msg-text">কোনো channel বা role বদলাতে চাইলে <button class="mention-chan" type="button" data-goto="support-tickets">#support-tickets</button>-এ জানাও, launch-এর আগেই ঠিক করে দেব।</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #rules -->
+                  <div class="dc-pane" data-pane="rules" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 7:15 PM</time></div>
+                        <p class="msg-text">Server-এ খেলার আগে rules গুলো পড়ে নাও 👇</p>
+                        <div class="embed amber">
+                          <div class="embed-title">📜 Server Rules</div>
+                          <p class="embed-desc">সবাই যেন মজা করে খেলতে পারে, তার জন্য এই নিয়মগুলো মানতে হবে:</p>
+                          <ol class="rules-list">
+                            <li><span><b>সবাইকে respect করো</b> — গালাগালি, harassment বা hate speech চলবে না।</span></li>
+                            <li><span><b>Spam নিষেধ</b> — flood, বারবার একই message বা mass-mention করা যাবে না।</span></li>
+                            <li><span><b>বিজ্ঞাপন নয়</b> — অন্য server-এর invite link permission ছাড়া দেওয়া যাবে না।</span></li>
+                            <li><span><b>Hack চলবে না</b> — Minecraft-এ hack, x-ray বা unfair mod ব্যবহার করলে সরাসরি ban।</span></li>
+                            <li><span><b>Grief করা যাবে না</b> — অন্যের build ভাঙা বা item চুরি করা নিষেধ।</span></li>
+                            <li><span><b>সমস্যা হলে ticket খোলো</b> — staff-এর সিদ্ধান্ত নিয়ে প্রশ্ন থাকলে <button class="mention-chan" type="button" data-goto="support-tickets">#support-tickets</button>-এ জানাও।</span></li>
+                          </ol>
+                          <div class="embed-foot">Rules ভাঙলে warn → mute → ban · Velora Studio</div>
+                        </div>
+                        <p class="msg-text" style="margin-top:11px">নিচে ✅ react করে rules accept করো, তাহলেই <span class="mention">@Member</span> role পেয়ে যাবে।</p>
+                        <div class="reactions">
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">✅</span><span class="r-count">31</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-violet">C</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-violet">Carl-bot</span><span class="bot-tag">BOT</span><time>Today at 7:16 PM</time></div>
+                        <p class="msg-text">Rules accept করলেই বাকি সব channel তোমার জন্য খুলে যাবে। Welcome aboard! 🙌</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #welcome -->
+                  <div class="dc-pane" data-pane="welcome" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 8:02 PM</time></div>
+                        <div class="embed cyan">
+                          <div class="embed-title">👋 Welcome to the server!</div>
+                          <p class="embed-desc"><span class="mention">@NewMember</span>, স্বাগতম! তুমি আমাদের community-র নতুন member। শুরু করতে এই ৩টা step follow করো:</p>
+                          <ol class="rules-list">
+                            <li><span><button class="mention-chan" type="button" data-goto="rules">#rules</button> পড়ে ✅ react করে accept করো</span></li>
+                            <li><span><button class="mention-chan" type="button" data-goto="general">#general</button>-এ এসে নিজের পরিচয় দাও</span></li>
+                            <li><span>Minecraft IP পেতে <button class="mention-chan" type="button" data-goto="bot-commands">#bot-commands</button>-এ <code>/ip</code> লেখো</span></li>
+                          </ol>
+                          <div class="embed-foot">কোনো help লাগলে #support-tickets-এ ticket খোলো</div>
+                        </div>
+                        <div class="reactions">
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">👋</span><span class="r-count">16</span></button>
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🎉</span><span class="r-count">9</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-rose">R</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:03 PM</time></div>
+                        <p class="msg-text">Welcome bhai! 🎉 general-এ আসো, পরিচয় দাও।</p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-cyan">T</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 8:04 PM</time></div>
+                        <p class="msg-text">রাত ৯টায় lobby-তে event আছে, তুমিও join কোরো!</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #general -->
+                  <div class="dc-pane" data-pane="general" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-rose">R</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:41 PM</time></div>
+                        <p class="msg-text">আজকে রাত ৯টায় lobby-তে event, সবাই ready তো? 🔥</p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-cyan">T</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 8:42 PM</time></div>
+                        <p class="msg-text">আমি আসছি! তার আগে নতুন spawn-টা একবার ঘুরে দেখতে হবে।</p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-amber">N</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-amber">Nusrat</span><time>Today at 8:43 PM</time></div>
+                        <p class="msg-text">Event-এর আগে কেউ আমাকে একটু iron দিতে পারবা? 😅 আমার armor এখনো ready না।</p>
+                        <div class="reactions">
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">😂</span><span class="r-count">5</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-rose">R</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 8:44 PM</time></div>
+                        <p class="msg-text"><span class="mention">@Nusrat</span> spawn-এর chest-এ রেখে দিলাম, নিয়ে নিও।</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #media -->
+                  <div class="dc-pane" data-pane="media" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-cyan">T</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 6:18 PM</time></div>
+                        <p class="msg-text">নতুন spawn build-টা শেষ করলাম, কেমন হইছে বলো তো?</p>
+                        <div class="media-card">
+                          <div class="media-scene" aria-hidden="true"><span class="sun"></span><span class="build"></span></div>
+                          <div class="media-cap">spawn-build.png · member showcase</div>
+                        </div>
+                        <div class="reactions">
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">❤️</span><span class="r-count">42</span></button>
+                          <button class="reaction" type="button" aria-pressed="false"><span aria-hidden="true">🔥</span><span class="r-count">27</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-amber">N</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-amber">Nusrat</span><time>Today at 6:25 PM</time></div>
+                        <p class="msg-text">কালকের event-এর সেরা মুহূর্তটা clip করে রাখলাম 🎬</p>
+                        <div class="media-card">
+                          <div class="media-scene sunset">
+                            <button class="play" type="button" data-clip aria-label="Play event clip preview">
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                          </div>
+                          <div class="media-cap" data-clip-cap>event-highlight.mp4 · 0:42</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #bot-commands -->
+                  <div class="dc-pane" data-pane="bot-commands" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-rose">R</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-rose">Rakib</span><time>Today at 5:57 PM</time></div>
+                        <p class="msg-text"><code>/ip</code></p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 5:57 PM</time></div>
+                        <div class="embed cyan">
+                          <div class="embed-title">🎮 Minecraft Server IP</div>
+                          <p class="embed-desc"><code>play.your-server.net</code></p>
+                          <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Version</div><div class="v">1.20 – 1.21</div></div>
+                            <div class="embed-field"><div class="k">Mode</div><div class="v">Survival SMP</div></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-cyan">T</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-cyan">Tanvir</span><time>Today at 5:59 PM</time></div>
+                        <p class="msg-text"><code>/rank</code></p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 5:59 PM</time></div>
+                        <div class="embed">
+                          <div class="embed-title">⭐ Tanvir · Level 12</div>
+                          <div class="xp-bar" aria-hidden="true"><i></i></div>
+                          <p class="embed-desc">পরের level পর্যন্ত আর <b>320 XP</b> বাকি · Server rank <b>#5</b></p>
+                        </div>
+                        <p class="msg-text" style="margin-top:11px">নিচে <code>/ip</code>, <code>/rank</code> বা <code>/help</code> লিখে নিজে try করে দেখো 👇</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #support-tickets -->
+                  <div class="dc-pane" data-pane="support-tickets" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-bot">V</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-bot">Velora Bot</span><span class="bot-tag">BOT</span><time>Today at 4:20 PM</time></div>
+                        <div class="embed amber">
+                          <div class="embed-title">🎫 Support Ticket</div>
+                          <p class="embed-desc">সমস্যা বা order নিয়ে প্রশ্ন থাকলে ticket খোলো — staff একটা <b>private channel</b>-এ তোমাকে সাহায্য করবে, অন্য কেউ দেখতে পাবে না।</p>
+                          <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Response</div><div class="v">সাধারণত কয়েক ঘণ্টা</div></div>
+                            <div class="embed-field"><div class="k">Order</div><div class="v">Package বেছে form পূরণ করো</div></div>
+                          </div>
+                          <div class="embed-actions">
+                            <button class="embed-btn primary" type="button" data-ticket>🎫 Ticket খুলো</button>
+                            <a class="embed-btn success" href="#order">Order form খোলো</a>
+                          </div>
+                          <div class="embed-foot">Velora Studio · support system</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-owner">A</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 4:22 PM</time></div>
+                        <p class="msg-text">Setup order করতে চাইলে package আর server-এর কথা লিখে ticket খুললেই হবে, আমি নিজে reply দেব।</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #mod-logs -->
+                  <div class="dc-pane" data-pane="mod-logs" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-rose">W</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-rose">Wick</span><span class="bot-tag">BOT</span><time>Today at 7:11 PM</time></div>
+                        <div class="embed rose">
+                          <div class="embed-title">🛡️ Anti-nuke protection active</div>
+                          <p class="embed-desc">Channel delete, mass-ban বা role বদলানোর চেষ্টা হলেই Wick সাথে সাথে block করে staff-কে alert পাঠাবে।</p>
+                          <div class="log-lines">
+                            <div><span class="t">[19:02]</span> <span class="warn">AUTOMOD</span> spam link removed in #general</div>
+                            <div><span class="t">[19:05]</span> <span class="warn">WICK</span> mass-mention attempt blocked</div>
+                            <div><span class="t">[19:11]</span> <span class="ok">VERIFIED</span> new member passed verification</div>
+                            <div><span class="t">[19:11]</span> <span class="ok">BACKUP</span> server template saved</div>
+                          </div>
+                          <div class="embed-fields">
+                            <div class="embed-field"><div class="k">Anti-nuke</div><div class="v">ON</div></div>
+                            <div class="embed-field"><div class="k">Automod</div><div class="v">ON</div></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-violet">C</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-violet">Carl-bot</span><span class="bot-tag">BOT</span><time>Today at 7:12 PM</time></div>
+                        <p class="msg-text">সব moderation log এখানেই আসবে — staff ছাড়া কোনো member এই channel দেখতে পাবে না।</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- #staff-chat -->
+                  <div class="dc-pane" data-pane="staff-chat" hidden>
+                    <div class="date-divider">Today</div>
+                    <div class="msg">
+                      <span class="avatar-dc av-owner">A</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 3:40 PM</time></div>
+                        <p class="msg-text">Launch-এর আগে roles গুলো আরেকবার test করে নাও, permission যেন কোথাও leak না হয়।</p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-violet">S</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-violet">Sakib</span><span class="role-tag">MOD</span><time>Today at 3:46 PM</time></div>
+                        <p class="msg-text">Test করা শেষ ✅ <span class="mention">@Member</span> permission ঠিক আছে, staff channel গুলোও hidden।</p>
+                      </div>
+                    </div>
+                    <div class="msg">
+                      <span class="avatar-dc av-owner">A</span>
+                      <div class="msg-body">
+                        <div class="msg-head"><span class="name c-owner">Arnob</span><span class="role-tag">OWNER</span><time>Today at 3:48 PM</time></div>
+                        <p class="msg-text">ভালো। Announcement-টা pin করে দাও, তারপর invite link share করব।</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dc-input-wrap">
+                  <form class="dc-input" id="dc-form" hidden>
+                    <button class="plus" type="button" id="dc-plus" aria-label="Attach">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                    <label class="sr-only" for="dc-input">Message</label>
+                    <input id="dc-input" type="text" autocomplete="off" maxlength="300" placeholder="Message #general" />
+                    <button class="dc-send" type="submit" aria-label="Send message">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+                    </button>
+                  </form>
+                  <div class="dc-locked" id="dc-locked">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>এই channel-এ শুধু staff message পাঠাতে পারে</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <span>status: <b>launch-ready</b></span>
+              <span>delivery: <b>24–72h</b></span>
+              <span>try করো: <b>channel-এ click করো</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SERVICES ================= -->
+      <section class="block" id="services">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">Services</span>
+            <h2>যা যা setup করে দিই</h2>
+            <p>শুধু channel বানিয়ে দেওয়া না — permission, security আর launch flow সহ পুরো server-টা ব্যবহারের জন্য ready করে দিই।</p>
+          </div>
+          <div class="cards-3">
+            <article class="svc discord">
+              <div class="icon">
+                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <h3>Discord Server Setup</h3>
+              <p class="bn">নতুন server হোক বা পুরনো messy server — পরিষ্কার structure-এ সাজিয়ে দিই।</p>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Categories, text &amp; voice channels</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Role hierarchy &amp; permissions</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Welcome, rules &amp; announcement setup</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-nuke ও automod protection</li>
+              </ul>
+            </article>
+
+            <article class="svc minecraft">
+              <div class="icon">
+                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+              </div>
+              <h3>Minecraft Server Setup</h3>
+              <p class="bn">Hosting কেনার পর server যাতে player নেওয়ার মতো অবস্থায় থাকে, সেই setup।</p>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Essential plugins install &amp; config</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ranks &amp; permissions</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Spawn ও grief protection</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic performance config</li>
+              </ul>
+            </article>
+
+            <article class="svc care">
+              <div class="icon">
+                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+              </div>
+              <h3>Care &amp; Maintenance</h3>
+              <p class="bn">Launch-এর পরেও server ঠিকঠাক চলছে কিনা, মাসে মাসে দেখে দিই।</p>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup checks</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ছোট update ও problem fix</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>নতুন channel / rank যোগ করা</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PACKAGES ================= -->
+      <section class="block" id="packages">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">Packages &amp; Pricing</span>
+            <h2>সোজা price, কোনো ঘোরপ্যাঁচ নেই</h2>
+            <p>Server-এর size অনুযায়ী final price একটু বদলাতে পারে — order-এর আগে plan আর price দুটোই confirm করে নেব।</p>
+          </div>
+          <div class="cards-4">
+            <article class="pkg">
+              <span class="pkg-name">Discord Only</span>
+              <h3>Discord Setup</h3>
+              <div class="price">৳499 <small>থেকে</small></div>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Channel, category ও voice setup</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Role ও permission structure</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Welcome, rules ও basic bot</li>
+              </ul>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Discord Setup — ৳499 থেকে">এই package নাও</button>
+            </article>
+
+            <article class="pkg">
+              <span class="pkg-name">Minecraft Only</span>
+              <h3>Minecraft Setup</h3>
+              <div class="price">৳999 <small>থেকে</small></div>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Essential plugin setup</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rank ও permission config</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Spawn protection ও basic config</li>
+              </ul>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Minecraft Setup — ৳999 থেকে">এই package নাও</button>
+            </article>
+
+            <article class="pkg best">
+              <span class="best-tag">★ BEST VALUE</span>
+              <span class="pkg-name">Minecraft + Discord</span>
+              <h3>Full Launch Bundle</h3>
+              <div class="price">৳1,999 <small>থেকে</small></div>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Discord + Minecraft দুটো setup-ই</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Anti-nuke ও automod protection</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Announcement setup</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Launch checklist handover</li>
+              </ul>
+              <button class="btn btn-primary pkg-btn" type="button" data-package="Full Launch Bundle — ৳1,999 থেকে">Bundle নাও</button>
+            </article>
+
+            <article class="pkg">
+              <span class="pkg-name">Monthly</span>
+              <h3>Monthly Care</h3>
+              <div class="price">৳499 <small>/ মাস</small></div>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup check</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ছোট update ও problem fix</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
+              </ul>
+              <button class="btn btn-outline pkg-btn" type="button" data-package="Monthly Care — ৳499/মাস">Care plan নাও</button>
+            </article>
+          </div>
+          <div class="pay-note">
+            <span class="amt">PAYMENT</span>
+            <span><b>50% advance</b> দিয়ে কাজ শুরু, বাকি <b>50% delivery-র পরে</b>। কাজ শুরুর আগেই total price confirm থাকবে — মাঝপথে surprise charge নেই।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BKASH PAYMENT ================= -->
+      <section class="block" id="payment">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">bKash Payment</span>
+            <h2>bKash-এ advance পাঠাও, কাজ শুরু</h2>
+            <p>প্রতিটা package-এর 50% advance bKash Send Money করে পাঠালেই setup শুরু হয়ে যাবে। বাকি 50% delivery-র পরে, একইভাবে।</p>
+          </div>
+          <div class="bkash-grid">
+            <div class="bkash-card">
+              <span class="bkash-badge">bKash · SEND MONEY</span>
+              <h3>কীভাবে payment করবে</h3>
+              <ol class="bkash-steps">
+                <li><span><b>bKash app</b> খোলো</span></li>
+                <li><span><b>Send Money</b> option-টা বেছে নাও</span></li>
+                <li><span>নিচের number-এ তোমার package-এর <b>advance amount</b>-টা পাঠাও</span></li>
+                <li><span>Payment শেষে পাওয়া <b>TrxID</b>-টা order form-এ বসিয়ে দাও — ওটা দিয়েই আমি payment confirm করব</span></li>
+              </ol>
+              <div class="bkash-box" id="bkash-box-main">
+                <div class="bk-label">bKash Personal (Send Money)</div>
+                <div class="bk-number">+8801891669706</div>
+                <p class="bk-note">bKash app → Send Money করে advance পাঠাও, তারপর TrxID-টা order form-এ বসিয়ে দাও।</p>
+                <div class="bk-row"><button class="mini-btn bk" type="button" data-copy-bkash><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Number copy করো</span></button></div>
+              </div>
+            </div>
+            <div class="advance-table">
+              <h3>কোন package-এ কত advance?</h3>
+              <p class="sub">Total price-এর ঠিক অর্ধেক advance, বাকি অর্ধেক delivery-র পরে।</p>
+              <div class="advance-rows" id="advance-rows">
+                <div class="advance-row" data-package-row="Discord Setup — ৳499 থেকে">
+                  <span class="ar-name">Discord Setup</span><span class="ar-total">মোট ৳499 থেকে</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳250</span>
+                </div>
+                <div class="advance-row" data-package-row="Minecraft Setup — ৳999 থেকে">
+                  <span class="ar-name">Minecraft Setup</span><span class="ar-total">মোট ৳999 থেকে</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳500</span>
+                </div>
+                <div class="advance-row selected" data-package-row="Full Launch Bundle — ৳1,999 থেকে">
+                  <span class="ar-name">Full Launch Bundle</span><span class="ar-total">মোট ৳1,999 থেকে</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳1,000</span>
+                </div>
+                <div class="advance-row" data-package-row="Monthly Care — ৳499/মাস">
+                  <span class="ar-name">Monthly Care</span><span class="ar-total">মোট ৳499/মাস</span>
+                  <span class="ar-advance"><small>ADVANCE</small>৳250</span>
+                </div>
+              </div>
+              <p class="sub" style="margin-top:18px">Custom কাজের advance plan confirm-এর সময় ঠিক হবে। Advance পাঠানোর আগে অবশ্যই Discord-এ কথা বলে confirm করে নাও।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="block" id="process">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">How It Works</span>
+            <h2>Order থেকে launch — ৪টা step</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="n">01</div>
+              <h3>Order করো</h3>
+              <p>নিচের form-এ তোমার server সম্পর্কে লিখে পাঠাও, অথবা Discord-এ সরাসরি DM করো।</p>
+              <span class="when">2 MINUTES</span>
+            </div>
+            <div class="step">
+              <div class="n">02</div>
+              <h3>Plan confirm</h3>
+              <p>কী কী লাগবে সেটা নিয়ে কথা বলে plan আর final price confirm করি। তারপর 50% advance।</p>
+              <span class="when">50% ADVANCE</span>
+            </div>
+            <div class="step">
+              <div class="n">03</div>
+              <h3>Setup &amp; test</h3>
+              <p>Channel, role, permission, plugin — সব setup করে নিজে test করে দেখি ঠিকমতো কাজ করছে কিনা।</p>
+              <span class="when">24–72 HOURS</span>
+            </div>
+            <div class="step">
+              <div class="n">04</div>
+              <h3>Handover</h3>
+              <p>Launch checklist সহ server তোমার হাতে। বাকি 50% payment-এর পর তুমি member invite শুরু করো।</p>
+              <span class="when">LAUNCH DAY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RECENT WORK ================= -->
+      <section class="block" id="work">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">Recent Work</span>
+            <h2>নিজের server দিয়েই প্রমাণ</h2>
+            <p>আমি নিজে একটা Minecraft community চালাই, আর একটা hosting company-র Discord template-ও আমার হাতে তৈরি।</p>
+          </div>
+          <div class="cards-2">
+            <article class="work bv">
+              <div class="work-top">
+                <div class="avatar" aria-hidden="true">B</div>
+                <div>
+                  <h3>Banglaverse</h3>
+                  <div class="role">My own community · Owner</div>
+                </div>
+              </div>
+              <p class="desc">আমার নিজের Minecraft + Discord community — প্রতিদিন চালাই। Rank system, announcement flow আর backup routine সহ পুরো setup-টাই নিজের হাতে করা, তাই client-এর server-এও একই যত্ন পাবে।</p>
+              <div class="metrics">
+                <div class="metric"><div class="v">Daily</div><div class="k">নিজে run ও manage করি</div></div>
+                <div class="metric"><div class="v">MC + DC</div><div class="k">দুটো server একসাথে</div></div>
+                <div class="metric"><div class="v">Live</div><div class="k">real player-দের server</div></div>
+              </div>
+              <div class="chips">
+                <span class="chip">ranks</span><span class="chip">announcements</span><span class="chip">backups</span><span class="chip">community management</span>
+              </div>
+            </article>
+
+            <article class="work sn">
+              <div class="work-top">
+                <div class="avatar" aria-hidden="true">S</div>
+                <div>
+                  <h3>SolarNode Hosting Template</h3>
+                  <div class="role">Discord template · Full build</div>
+                </div>
+              </div>
+              <p class="desc">একটা hosting company-র জন্য তৈরি complete Discord template — category থেকে anti-nuke পর্যন্ত সবকিছু সাজানো, যাতে support আর sales দুটোই smooth চলে।</p>
+              <div class="metrics">
+                <div class="metric"><div class="v">13</div><div class="k">categories</div></div>
+                <div class="metric"><div class="v">48</div><div class="k">channels</div></div>
+                <div class="metric"><div class="v">47</div><div class="k">roles configured</div></div>
+              </div>
+              <div class="chips">
+                <span class="chip">Wick anti-nuke</span><span class="chip">Carl-bot automod</span><span class="chip">role hierarchy</span><span class="chip">support channels</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">FAQ</span>
+            <h2>সাধারণ প্রশ্ন</h2>
+          </div>
+          <div class="faq-grid">
+            <details class="faq">
+              <summary>Hosting-ও কি তুমি কিনে দেবে?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="a">না — hosting সবসময় <b>তোমার নিজের নামে</b> কেনা উচিত, যাতে server-এর full control তোমার কাছেই থাকে। কোন hosting নিলে ভালো হবে সেটা নিয়ে পরামর্শ দিতে পারি, তারপর setup-টা আমি করে দেব।</div>
+            </details>
+            <details class="faq">
+              <summary>Payment কীভাবে করব?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="a"><b>bKash Send Money</b> দিয়ে <b>50% advance</b> পাঠালে কাজ শুরু, বাকি <b>50% delivery-র পরে</b>। Payment-এর TrxID-টা order form-এ বসিয়ে দিলেই confirm হয়ে যাবে। Order confirm করার সময় total price পরিষ্কার করে বলে দেব — আগে থেকে confirm না করে কোনো charge নেই।</div>
+            </details>
+            <details class="faq">
+              <summary>কতদিন লাগবে?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="a">সাধারণত <b>24–72 ঘণ্টা</b>। ছোট Discord setup একদিনেই হয়ে যায়, বড় bundle-এ একটু বেশি সময় লাগতে পারে। Plan confirm করার সময়ই realistic timeline বলে দেব।</div>
+            </details>
+            <details class="faq">
+              <summary>আমার password কি দিতে হবে?<span class="plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+              <div class="a"><b>কখনোই না।</b> Password কারো সঙ্গেই share কোরো না — আমার সঙ্গেও না। Discord-এ temporary admin role, আর hosting panel-এ sub-user access দিলেই setup করা যায়। কাজ শেষ হলে access সরিয়ে দিলেই হলো।</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ORDER ================= -->
+      <section class="block" id="order">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="kicker">Order</span>
+            <h2>তোমার server launch করি চলো</h2>
+            <p>Form-টা পাঠাতে কোনো টাকা লাগবে না। আগে plan আর price confirm হবে, তারপরই advance-এর কথা।</p>
+          </div>
+          <div class="order-grid">
+            <div class="form-card">
+              <h3>Order form</h3>
+              <p class="form-sub">তোমার server সম্পর্কে দুই-এক লাইন লিখলেই হবে — বাকিটা Discord-এ কথা বলে ঠিক করে নেব।</p>
+              <form class="order" id="order-form" name="server-setup-order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="server-setup-order" />
+                <p class="hidden-field" aria-hidden="true">
+                  <label>এই ঘরটা খালি রাখো: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+                </p>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="f-name">তোমার নাম</label>
+                    <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="যেমন: Rakib" />
+                  </div>
+                  <div class="field">
+                    <label for="f-discord">Discord username</label>
+                    <input id="f-discord" name="discord-username" type="text" required autocomplete="off" placeholder="যেমন: rakib.exe" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-package">কোন package চাও?</label>
+                  <select id="f-package" name="package" required>
+                    <option value="Discord Setup — ৳499 থেকে">Discord Setup — ৳499 থেকে</option>
+                    <option value="Minecraft Setup — ৳999 থেকে">Minecraft Setup — ৳999 থেকে</option>
+                    <option value="Full Launch Bundle — ৳1,999 থেকে" selected>Full Launch Bundle — ৳1,999 থেকে (Best Value)</option>
+                    <option value="Monthly Care — ৳499/মাস">Monthly Care — ৳499/মাস</option>
+                    <option value="Custom quote">Custom — আমার অন্য কিছু লাগবে</option>
+                  </select>
+                </div>
+                <div class="advance-live" id="advance-live" aria-live="polite">
+                  <span class="al-item">মোট: <b id="advance-total">৳1,999 থেকে</b></span>
+                  <span class="al-item advance">bKash advance (50%): <b id="advance-amount">৳1,000</b></span>
+                  <span class="al-item">বাকি 50% delivery-র পরে</span>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="f-email">Email <span class="opt">(optional — order update-এর জন্য)</span></label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" placeholder="যেমন: rakib@gmail.com" />
+                  </div>
+                  <div class="field">
+                    <label for="f-trxid">bKash TrxID <span class="opt">(advance পাঠিয়ে থাকলে)</span></label>
+                    <input id="f-trxid" name="bkash-trxid" type="text" autocomplete="off" placeholder="যেমন: 9HX7K2LMNP" />
+                  </div>
+                </div>
+                <div class="bkash-box bkash-compact" id="bkash-box-form">
+                  <div class="bk-label">bKash Personal (Send Money)</div>
+                  <div class="bk-number">+8801891669706</div>
+                  <p class="bk-note">bKash app → Send Money করে advance পাঠাও, তারপর TrxID-টা উপরে বসিয়ে দাও।</p>
+                  <div class="bk-row"><button class="mini-btn bk" type="button" data-copy-bkash><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Number copy করো</span></button></div>
+                </div>
+                <div class="field">
+                  <label for="f-message">তোমার server সম্পর্কে বলো <span class="opt">(কী ধরনের server, কত member আশা করছ, hosting কেনা আছে কিনা…)</span></label>
+                  <textarea id="f-message" name="message" required placeholder="যেমন: Survival SMP বানাতে চাই, বন্ধুদের নিয়ে শুরু করে পরে public করব। Hosting এখনো কিনিনি…"></textarea>
+                </div>
+                <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary submit-btn" type="submit" id="submit-btn">
+                  Order পাঠাও
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <p class="form-fine">Submit করলেই টাকা কাটবে না — আগে plan ও price confirm, তারপর 50% advance।</p>
+              </form>
+            </div>
+
+            <div class="contact-stack">
+              <div class="contact-card">
+                <h3>সরাসরি কথা বলতে চাও?</h3>
+                <p>Form-এর বদলে সরাসরি message করলেও হবে — যেটা তোমার সুবিধা।</p>
+                <div class="contact-row">
+                  <div class="who">
+                    <div class="plat">Discord</div>
+                    <div class="handle" id="discord-handle">arnob.exe__</div>
+                  </div>
+                  <span class="spacer"></span>
+                  <button class="mini-btn" type="button" id="copy-discord">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span id="copy-label">Copy</span>
+                  </button>
+                </div>
+                <div class="contact-row">
+                  <div class="who">
+                    <div class="plat">Instagram</div>
+                    <div class="handle">@arnob.exe_</div>
+                  </div>
+                  <span class="spacer"></span>
+                  <a class="mini-btn ig" href="https://www.instagram.com/arnob.exe_/" target="_blank" rel="noopener">
+                    Profile খোলো
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <h3>Order-এর আগে জেনে রাখো</h3>
+                <ul class="assure">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span><b>Password কখনো চাইব না</b> — temporary admin role বা panel sub-user access-ই যথেষ্ট।</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>24–72 ঘণ্টায় delivery</b> — plan confirm-এর সময়ই timeline বলে দেব।</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Hosting তোমার নামেই থাকবে</b> — server-এর full control সবসময় তোমার।</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap foot">
+        <span class="brand-mini">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#166534"/><rect x="2" y="2" width="28" height="10" rx="6" fill="#22c55e"/><rect x="8" y="18" width="5" height="5" fill="#052e16"/><rect x="19" y="18" width="5" height="5" fill="#052e16"/></svg>
+          © Velora Studio by Arnob
+        </span>
+        <span>Crafted servers, glowing communities · Made in Bangladesh 🇧🇩</span>
+        <span class="right">
+          <a href="#packages">Packages</a>
+          <a href="#faq">FAQ</a>
+          <a href="#order">Order</a>
+          <a href="https://www.instagram.com/arnob.exe_/" target="_blank" rel="noopener">Instagram</a>
+        </span>
+        <span class="privacy-line">তুমি কোন package দেখছ আর কতজন website-এ আসছে — এই visit/package interest count করা হয় service-টা আরও ভালো করার জন্য।</span>
+      </div>
+    </footer>
+
+    <!-- ================= LOGIN MODAL ================= -->
+    <div class="modal-backdrop" id="login-modal" hidden role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-card">
+        <button class="modal-close" type="button" id="login-close" aria-label="বন্ধ করো">✕</button>
+
+        <div id="login-step-email">
+          <h3 id="login-title">Email দিয়ে login করো</h3>
+          <p class="modal-sub">তোমার email-এ একটা 6-digit OTP code পাঠাব। Password লাগবে না — code-টা বসালেই login হয়ে যাবে।</p>
+          <form class="modal-form" id="otp-email-form">
+            <div class="field">
+              <label for="login-email">তোমার email</label>
+              <input id="login-email" type="email" autocomplete="email" placeholder="যেমন: rakib@gmail.com" required />
+            </div>
+            <div class="modal-msg" id="login-msg" role="status" aria-live="polite"></div>
+            <button class="btn btn-primary submit-btn" type="submit" id="otp-send-btn">OTP পাঠাও</button>
+          </form>
+        </div>
+
+        <div id="login-step-otp" hidden>
+          <h3>OTP code বসাও</h3>
+          <p class="modal-sub"><b id="otp-sent-to"></b> — এই email-এ code পাঠিয়েছি। Inbox (আর spam folder) check করে 6-digit code-টা এখানে বসাও।</p>
+          <form class="modal-form" id="otp-verify-form">
+            <div class="field">
+              <label for="login-otp">6-digit code</label>
+              <input id="login-otp" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" required />
+            </div>
+            <div class="modal-msg" id="otp-msg" role="status" aria-live="polite"></div>
+            <button class="btn btn-primary submit-btn" type="submit" id="otp-verify-btn">Login করো</button>
+            <div class="modal-actions">
+              <button class="link-btn" type="button" id="otp-resend-btn">আবার code পাঠাও</button>
+              <button class="link-btn" type="button" id="otp-back-btn">অন্য email ব্যবহার করব</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="login-step-user" hidden>
+          <h3>তুমি login করা আছো</h3>
+          <p class="modal-sub">এই email দিয়ে login করা আছে:</p>
+          <div class="logged-email" id="logged-email"></div>
+          <div class="modal-form">
+            <div class="modal-msg" id="user-msg" role="status" aria-live="polite"></div>
+            <button class="btn btn-ghost submit-btn" type="button" id="logout-btn">Logout করো</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ADMIN PANEL ================= -->
+    <div class="admin-overlay" id="admin-panel" hidden role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="admin-inner">
+        <div class="admin-head">
+          <h2 id="admin-title">Admin Panel</h2>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-nav" type="button" id="admin-refresh">Refresh</button>
+          <button class="btn btn-primary btn-nav" type="button" id="admin-close">← Website-এ ফিরো</button>
+          <p class="admin-sub">Order, visitor আর package interest — সব এক জায়গায়।</p>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="num" id="stat-orders">–</div><div class="lbl">মোট order</div></div>
+          <div class="admin-stat"><div class="num" id="stat-pending">–</div><div class="lbl">Pending order</div></div>
+          <div class="admin-stat"><div class="num" id="stat-visitors">–</div><div class="lbl">আজকের visitor (page view)</div></div>
+          <div class="admin-stat"><div class="num" id="stat-clicks">–</div><div class="lbl">Package click</div></div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button class="admin-tab active" type="button" data-admin-tab="orders" role="tab">Orders</button>
+          <button class="admin-tab" type="button" data-admin-tab="visitors" role="tab">Visitors</button>
+          <button class="admin-tab" type="button" data-admin-tab="interest" role="tab">Package Interest</button>
+        </div>
+
+        <div class="admin-body" id="admin-body">
+          <div class="admin-empty">Data load হচ্ছে…</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        /* ============================================================
+           CONFIG — backend setup-এর পর এই মানগুলো বসবে
+           SUPABASE_ANON_KEY-তে শুধু public anon/publishable key বসবে,
+           কখনো service-role key নয়। BKASH_NUMBER-এ owner-এর নিজের
+           bKash number বসবে।
+           ============================================================ */
+        const SUPABASE_URL = "https://ukgpzognypxstjcxpnzl.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_KcoHBLVbxfS7dYsA5zckqw_L9xVbtTy";
+        var BKASH_NUMBER = "+8801891669706"; // owner's bKash Personal number (Send Money)
+
+        var PACKAGES = {
+          "Discord Setup — ৳499 থেকে": { amount: 499, advance: 250 },
+          "Minecraft Setup — ৳999 থেকে": { amount: 999, advance: 500 },
+          "Full Launch Bundle — ৳1,999 থেকে": { amount: 1999, advance: 1000 },
+          "Monthly Care — ৳499/মাস": { amount: 499, advance: 250 },
+          "Custom quote": { amount: null, advance: null }
+        };
+
+        function $(id) { return document.getElementById(id); }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function fmtTaka(n) {
+          return "৳" + Number(n).toLocaleString("en-IN");
+        }
+        function fmtDate(v) {
+          if (!v) return "—";
+          var d = new Date(v);
+          if (isNaN(d.getTime())) return String(v);
+          return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+        }
+
+        /* ---------- Supabase client (only when configured) ---------- */
+        var supabase = null;
+        if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase && window.supabase.createClient) {
+          try { supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+          catch (e) { supabase = null; }
+        }
+        var currentUser = null;
+
+        /* ---------- visitor / package tracking (fire-and-forget) ---------- */
+        var sessionId = "";
+        try {
+          sessionId = sessionStorage.getItem("velora-session-id") || "";
+          if (!sessionId) {
+            sessionId = "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+            sessionStorage.setItem("velora-session-id", sessionId);
+          }
+        } catch (e) { sessionId = "s-" + Date.now().toString(36); }
+
+        function track(eventType, pkg) {
+          if (!supabase) return;
+          try {
+            supabase.from("site_events").insert({
+              session_id: sessionId,
+              event_type: eventType,
+              package: pkg || null,
+              path: window.location.pathname,
+              referrer: document.referrer || null,
+              device: (navigator.userAgent || "").slice(0, 180),
+              user_email: currentUser && currentUser.email ? currentUser.email : null,
+              user_id: currentUser && currentUser.id ? currentUser.id : null
+            }).then(function () {}, function () {});
+          } catch (e) { /* tracking never blocks the UI */ }
+        }
+        track("page_view", null);
+
+        /* ---------- bKash number boxes ---------- */
+        function renderBkashBox(box, compact) {
+          if (!box || !BKASH_NUMBER) return; // empty config keeps the honest placeholder text
+          box.innerHTML =
+            '<div class="bk-label">bKash Personal (Send Money)</div>' +
+            '<div class="bk-number">' + esc(BKASH_NUMBER) + "</div>" +
+            '<p class="bk-note">' + (compact
+              ? "bKash app → Send Money করে advance পাঠাও, তারপর TrxID-টা উপরে বসিয়ে দাও।"
+              : "bKash app → Send Money করে advance পাঠাও, তারপর TrxID-টা order form-এ বসিয়ে দাও।") + "</p>" +
+            '<div class="bk-row"><button class="mini-btn bk" type="button" data-copy-bkash>' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+            "<span>Number copy করো</span></button></div>";
+        }
+        renderBkashBox($("bkash-box-main"), false);
+        renderBkashBox($("bkash-box-form"), true);
+
+        function copyText(text, labelEl, doneText) {
+          function done(ok) {
+            if (!labelEl) return;
+            var original = labelEl.textContent;
+            labelEl.textContent = ok ? doneText : text;
+            setTimeout(function () { labelEl.textContent = original; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        }
+        document.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-copy-bkash]") : null;
+          if (btn && BKASH_NUMBER) copyText(BKASH_NUMBER, btn.querySelector("span"), "Copied!");
+        });
+
+        /* ---------- package selection + live advance amount ---------- */
+        var select = $("f-package");
+        function updateAdvance() {
+          var info = PACKAGES[select.value] || { amount: null, advance: null };
+          if (info.amount != null) {
+            $("advance-total").textContent = fmtTaka(info.amount) + (select.value.indexOf("/মাস") > -1 ? "/মাস" : " থেকে");
+            $("advance-amount").textContent = fmtTaka(info.advance);
+          } else {
+            $("advance-total").textContent = "plan অনুযায়ী";
+            $("advance-amount").textContent = "confirm-এর সময় ঠিক হবে";
+          }
+          document.querySelectorAll("[data-package-row]").forEach(function (row) {
+            row.classList.toggle("selected", row.getAttribute("data-package-row") === select.value);
+          });
+        }
+        select.addEventListener("change", updateAdvance);
+        updateAdvance();
+
+        document.querySelectorAll(".pkg-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var wanted = btn.getAttribute("data-package");
+            for (var i = 0; i < select.options.length; i++) {
+              if (select.options[i].value === wanted) { select.selectedIndex = i; break; }
+            }
+            updateAdvance();
+            track("package_click", wanted);
+            $("order").scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(function () { $("f-name").focus({ preventScroll: true }); }, 650);
+          });
+        });
+
+        /* packages section viewed (once) */
+        var packagesSeen = false;
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !packagesSeen) {
+                packagesSeen = true;
+                track("package_view", null);
+                io.disconnect();
+              }
+            });
+          }, { threshold: 0.25 });
+          io.observe($("packages"));
+        }
+
+        /* order form first touched (once) */
+        var orderStarted = false;
+        function markOrderStart() {
+          if (orderStarted) return;
+          orderStarted = true;
+          track("order_start", select.value);
+        }
+        $("order-form").addEventListener("focusin", markOrderStart);
+
+        /* ---------- copy Discord username ---------- */
+        var copyBtn = $("copy-discord");
+        var copyLabel = $("copy-label");
+        copyBtn.addEventListener("click", function () {
+          copyText($("discord-handle").textContent.trim(), copyLabel, "Copied!");
+        });
+
+        /* ============================================================
+           Email OTP login
+           ============================================================ */
+        var loginBtn = $("login-btn");
+        var adminBtn = $("admin-btn");
+        var modal = $("login-modal");
+        var loginEmail = "";
+        var resendTimer = null;
+
+        function showModalMsg(id, kind, text) {
+          var el = $(id);
+          el.className = "modal-msg " + kind;
+          el.textContent = text;
+        }
+        function clearModalMsg(id) {
+          var el = $(id);
+          el.className = "modal-msg";
+          el.textContent = "";
+        }
+        function showStep(step) {
+          $("login-step-email").hidden = step !== "email";
+          $("login-step-otp").hidden = step !== "otp";
+          $("login-step-user").hidden = step !== "user";
+        }
+        function openModal() {
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+          if (currentUser) {
+            $("logged-email").textContent = currentUser.email || "";
+            clearModalMsg("user-msg");
+            showStep("user");
+          } else {
+            showStep("email");
+            clearModalMsg("login-msg");
+            if (!supabase) {
+              showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
+            }
+            setTimeout(function () { $("login-email").focus(); }, 60);
+          }
+        }
+        function closeModal() {
+          modal.hidden = true;
+          document.body.style.overflow = "";
+        }
+        loginBtn.addEventListener("click", openModal);
+        $("login-close").addEventListener("click", closeModal);
+        modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            if (!modal.hidden) closeModal();
+            if (!$("admin-panel").hidden) closeAdmin();
+          }
+        });
+
+        function startResendCooldown() {
+          var btn = $("otp-resend-btn");
+          var left = 30;
+          btn.disabled = true;
+          btn.textContent = "আবার code পাঠাও (" + left + "s)";
+          if (resendTimer) clearInterval(resendTimer);
+          resendTimer = setInterval(function () {
+            left -= 1;
+            if (left <= 0) {
+              clearInterval(resendTimer);
+              resendTimer = null;
+              btn.disabled = false;
+              btn.textContent = "আবার code পাঠাও";
+            } else {
+              btn.textContent = "আবার code পাঠাও (" + left + "s)";
+            }
+          }, 1000);
+        }
+
+        function sendOtp(email, msgId, btn) {
+          btn.disabled = true;
+          var original = btn.textContent;
+          btn.textContent = "পাঠানো হচ্ছে…";
+          return supabase.auth.signInWithOtp({
+            email: email,
+            // No emailRedirectTo: the OTP code flow needs none, and any
+            // magic link falls back to the Site URL configured in Supabase.
+            options: { shouldCreateUser: true }
+          }).then(function (res) {
+            if (res.error) throw res.error;
+            loginEmail = email;
+            $("otp-sent-to").textContent = email;
+            showStep("otp");
+            clearModalMsg("otp-msg");
+            showModalMsg("otp-msg", "ok", "Code পাঠিয়ে দিয়েছি। Email-টা check করো — আসতে একটু সময় লাগতে পারে।");
+            startResendCooldown();
+            setTimeout(function () { $("login-otp").focus(); }, 60);
+          }).catch(function (err) {
+            showModalMsg(msgId, "err", "দুঃখিত, OTP পাঠানো যায়নি। Email-টা ঠিক আছে কিনা দেখে আবার চেষ্টা করো।" + (err && err.message ? " (" + err.message + ")" : ""));
+          }).finally(function () {
+            btn.disabled = false;
+            btn.textContent = original;
+          });
+        }
+
+        $("otp-email-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = $("login-email").value.trim();
+          if (!email) return;
+          if (!supabase) {
+            showModalMsg("login-msg", "info", "Login system setup হচ্ছে — খুব শীঘ্রই email OTP দিয়ে login করা যাবে। ততদিন order form আর Discord DM দিয়েই order করা যাবে।");
+            return;
+          }
+          sendOtp(email, "login-msg", $("otp-send-btn"));
+        });
+
+        $("otp-resend-btn").addEventListener("click", function () {
+          if (!supabase || !loginEmail) return;
+          sendOtp(loginEmail, "otp-msg", $("otp-resend-btn"));
+        });
+        $("otp-back-btn").addEventListener("click", function () {
+          showStep("email");
+          clearModalMsg("login-msg");
+          setTimeout(function () { $("login-email").focus(); }, 60);
+        });
+
+        $("otp-verify-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!supabase || !loginEmail) return;
+          var token = $("login-otp").value.trim();
+          if (!/^\d{6}$/.test(token)) {
+            showModalMsg("otp-msg", "err", "6-digit code-টা ঠিকমতো বসাও।");
+            return;
+          }
+          var btn = $("otp-verify-btn");
+          btn.disabled = true;
+          btn.textContent = "Check হচ্ছে…";
+          supabase.auth.verifyOtp({ email: loginEmail, token: token, type: "email" })
+            .then(function (res) {
+              if (res.error) throw res.error;
+              currentUser = (res.data && res.data.user) || currentUser;
+              updateAuthUI();
+              track("login", null);
+              closeModal();
+            })
+            .catch(function (err) {
+              showModalMsg("otp-msg", "err", "Code-টা মিলল না বা মেয়াদ শেষ হয়ে গেছে। আবার code পাঠিয়ে নতুন code বসাও।" + (err && err.message ? " (" + err.message + ")" : ""));
+            })
+            .finally(function () {
+              btn.disabled = false;
+              btn.textContent = "Login করো";
+            });
+        });
+
+        $("logout-btn").addEventListener("click", function () {
+          if (!supabase) return;
+          supabase.auth.signOut().then(function () {
+            currentUser = null;
+            updateAuthUI();
+            closeModal();
+          }).catch(function () {
+            showModalMsg("user-msg", "err", "Logout করা যায়নি, আবার চেষ্টা করো।");
+          });
+        });
+
+        function updateAuthUI() {
+          if (currentUser && currentUser.email) {
+            var name = currentUser.email.split("@")[0];
+            if (name.length > 14) name = name.slice(0, 14) + "…";
+            loginBtn.innerHTML = '<span class="avatar-dot">' + esc(currentUser.email.charAt(0).toUpperCase()) + "</span><span>" + esc(name) + "</span>";
+            loginBtn.setAttribute("aria-label", "Login করা আছে: " + currentUser.email);
+            checkAdmin();
+          } else {
+            loginBtn.textContent = "Login";
+            loginBtn.removeAttribute("aria-label");
+            adminBtn.hidden = true;
+          }
+        }
+
+        /* Admin button exists only when the server says this user is admin */
+        function checkAdmin() {
+          if (!supabase || !currentUser) { adminBtn.hidden = true; return; }
+          supabase.rpc("is_admin").then(function (res) {
+            adminBtn.hidden = !(res && !res.error && res.data === true);
+          }).catch(function () { adminBtn.hidden = true; });
+        }
+
+        if (supabase) {
+          supabase.auth.getSession().then(function (res) {
+            var session = res && res.data ? res.data.session : null;
+            currentUser = session ? session.user : null;
+            updateAuthUI();
+          }).catch(function () {});
+          supabase.auth.onAuthStateChange(function (event, session) {
+            var wasLoggedIn = !!currentUser;
+            currentUser = session ? session.user : null;
+            updateAuthUI();
+            if (event === "SIGNED_IN" && currentUser && !wasLoggedIn) track("login", null);
+          });
+        }
+
+        /* ============================================================
+           Admin panel
+           ============================================================ */
+        var adminPanel = $("admin-panel");
+        var adminBody = $("admin-body");
+        var adminTab = "orders";
+        var adminOrders = [];
+        var adminEvents = [];
+        var adminLoaded = false;
+
+        function openAdmin() {
+          adminPanel.hidden = false;
+          document.body.style.overflow = "hidden";
+          loadAdmin();
+        }
+        function closeAdmin() {
+          adminPanel.hidden = true;
+          document.body.style.overflow = "";
+        }
+        adminBtn.addEventListener("click", openAdmin);
+        $("admin-close").addEventListener("click", closeAdmin);
+        $("admin-refresh").addEventListener("click", loadAdmin);
+        document.querySelectorAll("[data-admin-tab]").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            adminTab = tab.getAttribute("data-admin-tab");
+            document.querySelectorAll("[data-admin-tab]").forEach(function (t) {
+              t.classList.toggle("active", t === tab);
+            });
+            renderAdmin();
+          });
+        });
+
+        function loadAdmin() {
+          if (!supabase) {
+            adminBody.innerHTML = '<div class="admin-empty">Backend setup এখনো শেষ হয়নি — data load করা যাচ্ছে না।</div>';
+            return;
+          }
+          adminBody.innerHTML = '<div class="admin-empty">Data load হচ্ছে…</div>';
+          Promise.all([
+            supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(200),
+            supabase.from("site_events").select("*").order("created_at", { ascending: false }).limit(500)
+          ]).then(function (results) {
+            var ordersRes = results[0], eventsRes = results[1];
+            if (ordersRes.error && eventsRes.error) throw ordersRes.error;
+            adminOrders = ordersRes.data || [];
+            adminEvents = eventsRes.data || [];
+            adminLoaded = true;
+            renderAdminStats();
+            renderAdmin();
+          }).catch(function (err) {
+            adminBody.innerHTML = '<div class="admin-empty">Data load করা যায়নি। Login করা আছে কিনা দেখে আবার Refresh চাপো।' +
+              (err && err.message ? "<br>(" + esc(err.message) + ")" : "") + "</div>";
+          });
+        }
+
+        function renderAdminStats() {
+          var pending = adminOrders.filter(function (o) { return (o.status || "pending") === "pending"; }).length;
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+          var visitorsToday = adminEvents.filter(function (ev) {
+            return ev.event_type === "page_view" && ev.created_at && new Date(ev.created_at) >= today;
+          }).length;
+          var clicks = adminEvents.filter(function (ev) { return ev.event_type === "package_click"; }).length;
+          $("stat-orders").textContent = adminOrders.length;
+          $("stat-pending").textContent = pending;
+          $("stat-visitors").textContent = visitorsToday;
+          $("stat-clicks").textContent = clicks;
+        }
+
+        var STATUS_OPTIONS = [
+          ["pending", "Pending"], ["confirmed", "Confirmed"], ["in_progress", "In progress"],
+          ["done", "Done"], ["cancelled", "Cancelled"]
+        ];
+
+        function renderAdmin() {
+          if (!adminLoaded) return;
+          if (adminTab === "orders") renderOrders();
+          else if (adminTab === "visitors") renderVisitors();
+          else renderInterest();
+        }
+
+        function renderOrders() {
+          if (!adminOrders.length) {
+            adminBody.innerHTML = '<div class="admin-empty">এখনো কোনো order আসেনি। Order এলে এখানে দেখা যাবে।</div>';
+            return;
+          }
+          adminBody.innerHTML = adminOrders.map(function (o) {
+            var status = o.status || "pending";
+            var options = STATUS_OPTIONS.map(function (pair) {
+              return '<option value="' + pair[0] + '"' + (pair[0] === status ? " selected" : "") + ">" + pair[1] + "</option>";
+            }).join("");
+            return '<article class="order-item">' +
+              '<div class="oi-head"><span class="oi-name">' + esc(o.name || "—") + "</span>" +
+              '<span class="oi-pkg">' + esc(o.package || "—") + "</span>" +
+              '<span class="status-pill-sm ' + esc(status) + '">' + esc(status.replace("_", " ")) + "</span>" +
+              '<span class="oi-date">' + esc(fmtDate(o.created_at)) + "</span></div>" +
+              '<div class="oi-grid">' +
+              '<div class="oi-field"><div class="k">Discord</div><div class="v">' + esc(o.discord || "—") + "</div></div>" +
+              '<div class="oi-field"><div class="k">Email</div><div class="v">' + esc(o.email || "—") + "</div></div>" +
+              '<div class="oi-field"><div class="k">মোট</div><div class="v">' + (o.amount != null ? esc(fmtTaka(o.amount)) : "—") + "</div></div>" +
+              '<div class="oi-field"><div class="k">Advance</div><div class="v">' + (o.advance_amount != null ? esc(fmtTaka(o.advance_amount)) : "—") + "</div></div>" +
+              '<div class="oi-field"><div class="k">bKash TrxID</div><div class="v">' + esc(o.bkash_trxid || "দেওয়া হয়নি") + "</div></div>" +
+              "</div>" +
+              (o.message ? '<div class="oi-msg">' + esc(o.message) + "</div>" : "") +
+              '<div class="oi-status"><label for="status-' + esc(o.id) + '">Status বদলাও:</label>' +
+              '<select id="status-' + esc(o.id) + '" data-order-status="' + esc(o.id) + '">' + options + "</select>" +
+              '<span class="oi-date" data-status-note="' + esc(o.id) + '"></span></div>' +
+              "</article>";
+          }).join("");
+
+          adminBody.querySelectorAll("[data-order-status]").forEach(function (sel) {
+            sel.addEventListener("change", function () {
+              var id = sel.getAttribute("data-order-status");
+              var note = adminBody.querySelector('[data-status-note="' + id + '"]');
+              sel.disabled = true;
+              if (note) note.textContent = "Save হচ্ছে…";
+              supabase.from("orders").update({ status: sel.value }).eq("id", id)
+                .then(function (res) {
+                  if (res.error) throw res.error;
+                  adminOrders.forEach(function (o) { if (String(o.id) === String(id)) o.status = sel.value; });
+                  renderAdminStats();
+                  if (note) note.textContent = "Saved ✓";
+                })
+                .catch(function () { if (note) note.textContent = "Save হয়নি, আবার চেষ্টা করো"; })
+                .finally(function () { sel.disabled = false; });
+            });
+          });
+        }
+
+        function renderVisitors() {
+          if (!adminEvents.length) {
+            adminBody.innerHTML = '<div class="admin-empty">এখনো কোনো visitor data নেই। কেউ website-এ এলে এখানে দেখা যাবে।</div>';
+            return;
+          }
+          adminBody.innerHTML = adminEvents.slice(0, 200).map(function (ev) {
+            var who = ev.user_email ? esc(ev.user_email) : "Guest";
+            return '<article class="event-item">' +
+              '<div class="ei-head"><span class="ei-type">' + esc(ev.event_type || "—") + "</span>" +
+              (ev.package ? '<span class="oi-pkg">' + esc(ev.package) + "</span>" : "") +
+              '<span class="ei-date">' + esc(fmtDate(ev.created_at)) + "</span></div>" +
+              '<p class="ei-meta"><b>' + who + "</b>" +
+              (ev.path ? " · " + esc(ev.path) : "") +
+              (ev.referrer ? "<br>Referrer: " + esc(ev.referrer) : "") +
+              (ev.device ? "<br>Device: " + esc(ev.device) : "") +
+              "</p></article>";
+          }).join("");
+        }
+
+        function renderInterest() {
+          var groups = {};
+          adminEvents.forEach(function (ev) {
+            if (ev.event_type !== "package_click" && ev.event_type !== "package_view") return;
+            var key = ev.package || "Packages section দেখেছে";
+            if (!groups[key]) groups[key] = { clicks: 0, views: 0 };
+            if (ev.event_type === "package_click") groups[key].clicks += 1;
+            else groups[key].views += 1;
+          });
+          var keys = Object.keys(groups);
+          if (!keys.length) {
+            adminBody.innerHTML = '<div class="admin-empty">এখনো package interest-এর data নেই। কেউ package দেখলে বা click করলে এখানে count দেখা যাবে।</div>';
+            return;
+          }
+          keys.sort(function (a, b) {
+            return (groups[b].clicks + groups[b].views) - (groups[a].clicks + groups[a].views);
+          });
+          var max = Math.max.apply(null, keys.map(function (k) { return groups[k].clicks + groups[k].views; }));
+          adminBody.innerHTML = keys.map(function (k) {
+            var total = groups[k].clicks + groups[k].views;
+            var pct = max > 0 ? Math.round((total / max) * 100) : 0;
+            return '<div class="interest-row">' +
+              '<div class="ir-head"><span class="ir-name">' + esc(k) + '</span><span class="ir-count">' + total + " বার</span></div>" +
+              '<div class="interest-bar"><i style="width:' + pct + '%"></i></div>' +
+              '<div class="ir-detail">click: ' + groups[k].clicks + " · view: " + groups[k].views + "</div></div>";
+          }).join("");
+        }
+
+        /* ============================================================
+           Order submit — Supabase first, Netlify Forms fallback
+           ============================================================ */
+        var form = $("order-form");
+        var msg = $("form-msg");
+        var submitBtn = $("submit-btn");
+
+        function orderSuccess() {
+          msg.className = "form-msg ok";
+          msg.textContent = "ধন্যবাদ! তোমার order পেয়ে গেছি। Discord-এ message করে plan আর price confirm করে নেব — চাইলে তুমিও arnob.exe__ -তে DM করে রাখতে পারো।";
+          form.reset();
+          select.selectedIndex = 2; // keep the bundle preselected after reset
+          updateAdvance();
+        }
+        function orderError() {
+          msg.className = "form-msg err";
+          msg.textContent = "দুঃখিত, form-টা submit হয়নি। Discord-এ arnob.exe__ -তে সরাসরি DM করে তোমার package আর server-এর কথা লিখে পাঠাও — ওখানেই order confirm হয়ে যাবে।";
+        }
+        function submitViaNetlify() {
+          var body = new URLSearchParams(new FormData(form)).toString();
+          return fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body
+          }).then(function (res) {
+            if (!res.ok) throw new Error("bad status " + res.status);
+          });
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          markOrderStart();
+          msg.className = "form-msg";
+          msg.textContent = "";
+          submitBtn.disabled = true;
+          var original = submitBtn.innerHTML;
+          submitBtn.textContent = "পাঠানো হচ্ছে…";
+
+          var info = PACKAGES[select.value] || { amount: null, advance: null };
+          var order = {
+            name: $("f-name").value.trim(),
+            discord: $("f-discord").value.trim(),
+            email: (currentUser && currentUser.email) || $("f-email").value.trim() || null,
+            package: select.value,
+            amount: info.amount,
+            advance_amount: info.advance,
+            bkash_trxid: $("f-trxid").value.trim() || null,
+            message: $("f-message").value.trim(),
+            user_id: currentUser && currentUser.id ? currentUser.id : null
+          };
+
+          function finish() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = original;
+          }
+
+          if (supabase) {
+            supabase.from("orders").insert(order).then(function (res) {
+              if (res.error) throw res.error;
+              orderSuccess();
+              finish();
+            }).catch(function () {
+              // never lose an order: fall back to Netlify Forms
+              submitViaNetlify().then(orderSuccess, orderError).finally(finish);
+            });
+          } else {
+            submitViaNetlify().then(orderSuccess, orderError).finally(finish);
+          }
+        });
+      })();
+    </script>
+    <script>
+      /* ============================================================
+         Interactive Discord preview — channel switching, reactions,
+         message input and bot replies (in-memory only)
+         ============================================================ */
+      (function () {
+        var root = document.getElementById("dc-preview");
+        if (!root) return;
+        var chans = Array.prototype.slice.call(root.querySelectorAll(".chan[data-channel]"));
+        var panes = {};
+        root.querySelectorAll(".dc-pane[data-pane]").forEach(function (pane) {
+          panes[pane.getAttribute("data-pane")] = pane;
+        });
+        var messagesEl = document.getElementById("dc-messages");
+        var nameEl = document.getElementById("dc-chan-name");
+        var topicEl = document.getElementById("dc-chan-topic");
+        var barTitle = document.getElementById("dc-bar-title");
+        var form = document.getElementById("dc-form");
+        var input = document.getElementById("dc-input");
+        var locked = document.getElementById("dc-locked");
+        var current = "announcements";
+
+        function scrollBottom() {
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function selectChannel(id, focusInput) {
+          var btn = null;
+          chans.forEach(function (c) {
+            var isActive = c.getAttribute("data-channel") === id;
+            c.classList.toggle("active", isActive);
+            c.setAttribute("aria-pressed", isActive ? "true" : "false");
+            if (isActive) btn = c;
+          });
+          if (!btn || !panes[id]) return;
+          current = id;
+          Object.keys(panes).forEach(function (key) {
+            panes[key].hidden = key !== id;
+          });
+          nameEl.textContent = id;
+          topicEl.textContent = btn.getAttribute("data-topic") || "";
+          barTitle.textContent = "your-server · #" + id;
+          var badge = btn.querySelector(".badge");
+          if (badge) badge.remove();
+          var isLocked = btn.getAttribute("data-locked") === "1";
+          form.hidden = isLocked;
+          locked.hidden = !isLocked;
+          input.placeholder = "Message #" + id;
+          messagesEl.scrollTop = 0;
+          if (focusInput && !isLocked) input.focus();
+        }
+
+        chans.forEach(function (btn, i) {
+          btn.addEventListener("click", function () {
+            selectChannel(btn.getAttribute("data-channel"), false);
+          });
+          btn.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+            e.preventDefault();
+            var next = chans[(i + (e.key === "ArrowDown" ? 1 : -1) + chans.length) % chans.length];
+            next.focus();
+            selectChannel(next.getAttribute("data-channel"), false);
+          });
+        });
+
+        /* channel mentions inside messages jump to that channel */
+        root.querySelectorAll("[data-goto]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            selectChannel(el.getAttribute("data-goto"), false);
+          });
+        });
+
+        /* reactions toggle + count */
+        root.querySelectorAll(".reaction").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var on = btn.classList.toggle("on");
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            var count = btn.querySelector(".r-count");
+            if (count) count.textContent = String(parseInt(count.textContent, 10) + (on ? 1 : -1));
+          });
+        });
+
+        function nowTime() {
+          var d = new Date();
+          var h = d.getHours();
+          var m = ("0" + d.getMinutes()).slice(-2);
+          var suffix = h >= 12 ? "PM" : "AM";
+          h = h % 12 || 12;
+          return "Today at " + h + ":" + m + " " + suffix;
+        }
+
+        function buildMsg(avatarClass, initial, nameClass, name, isBot) {
+          var msg = document.createElement("div");
+          msg.className = "msg";
+          var avatar = document.createElement("span");
+          avatar.className = "avatar-dc " + avatarClass;
+          avatar.textContent = initial;
+          var body = document.createElement("div");
+          body.className = "msg-body";
+          var head = document.createElement("div");
+          head.className = "msg-head";
+          var nameSpan = document.createElement("span");
+          nameSpan.className = "name " + nameClass;
+          nameSpan.textContent = name;
+          head.appendChild(nameSpan);
+          if (isBot) {
+            var tag = document.createElement("span");
+            tag.className = "bot-tag";
+            tag.textContent = "BOT";
+            head.appendChild(tag);
+          }
+          var time = document.createElement("time");
+          time.textContent = nowTime();
+          head.appendChild(time);
+          body.appendChild(head);
+          msg.appendChild(avatar);
+          msg.appendChild(body);
+          return { msg: msg, body: body };
+        }
+
+        function appendUserMsg(text) {
+          var built = buildMsg("av-you", "Y", "", "You", false);
+          var p = document.createElement("p");
+          p.className = "msg-text";
+          p.textContent = text;
+          built.body.appendChild(p);
+          panes[current].appendChild(built.msg);
+          scrollBottom();
+        }
+
+        function appendBotMsg(html) {
+          var pane = panes[current];
+          var typing = document.createElement("div");
+          typing.className = "typing";
+          typing.innerHTML = '<span class="dots"><i></i><i></i><i></i></span> Velora Bot is typing…';
+          pane.appendChild(typing);
+          scrollBottom();
+          setTimeout(function () {
+            typing.remove();
+            var built = buildMsg("av-bot", "V", "c-bot", "Velora Bot", true);
+            var holder = document.createElement("div");
+            holder.innerHTML = html;
+            while (holder.firstChild) built.body.appendChild(holder.firstChild);
+            pane.appendChild(built.msg);
+            scrollBottom();
+          }, 750);
+        }
+
+        function botReplyFor(text) {
+          var cmd = text.trim().toLowerCase();
+          if (current === "bot-commands") {
+            if (cmd === "/ip") {
+              return '<div class="embed cyan"><div class="embed-title">🎮 Minecraft Server IP</div>' +
+                '<p class="embed-desc"><code>play.your-server.net</code></p>' +
+                '<div class="embed-fields"><div class="embed-field"><div class="k">Version</div><div class="v">1.20 – 1.21</div></div>' +
+                '<div class="embed-field"><div class="k">Mode</div><div class="v">Survival SMP</div></div></div></div>';
+            }
+            if (cmd === "/rank") {
+              return '<div class="embed"><div class="embed-title">⭐ You · Level 1</div>' +
+                '<div class="xp-bar" aria-hidden="true"><i style="width:12%"></i></div>' +
+                '<p class="embed-desc">Chat আর event-এ অংশ নিলেই XP বাড়বে। পরের level পর্যন্ত আর <b>88 XP</b> বাকি।</p></div>';
+            }
+            if (cmd === "/help") {
+              return '<p class="msg-text">Available command: <code>/ip</code> server IP, <code>/rank</code> তোমার level, <code>/help</code> এই list।</p>';
+            }
+            return '<p class="msg-text">এই command-টা চিনলাম না 😅 <code>/help</code> লিখে available command গুলো দেখো।</p>';
+          }
+          if (current === "support-tickets") {
+            return '<p class="msg-text">Ticket-এ তোমার message পৌঁছেছে ✅ Staff শীঘ্রই এখানেই reply দেবে। Order-এর জন্য package-এর নামটা লিখে রাখলেই হবে।</p>';
+          }
+          return null;
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var text = input.value.trim();
+          if (!text) return;
+          input.value = "";
+          appendUserMsg(text);
+          var reply = botReplyFor(text);
+          if (reply) appendBotMsg(reply);
+        });
+
+        document.getElementById("dc-plus").addEventListener("click", function () {
+          input.focus();
+        });
+
+        /* support ticket button */
+        var ticketBtn = root.querySelector("[data-ticket]");
+        if (ticketBtn) {
+          ticketBtn.addEventListener("click", function () {
+            ticketBtn.disabled = true;
+            ticketBtn.textContent = "✓ Ticket খোলা হয়েছে";
+            appendBotMsg(
+              '<div class="embed amber"><div class="embed-title">🎫 Ticket তৈরি হয়েছে</div>' +
+              '<p class="embed-desc">তোমার জন্য একটা <b>private ticket channel</b> খোলা হয়েছে। নিচে তোমার সমস্যা বা package-এর কথা লিখে পাঠাও, staff reply দেবে।</p></div>'
+            );
+            setTimeout(function () { input.focus(); }, 850);
+          });
+        }
+
+        /* media clip preview */
+        var clipBtn = root.querySelector("[data-clip]");
+        var clipCap = root.querySelector("[data-clip-cap]");
+        if (clipBtn && clipCap) {
+          var clipOn = false;
+          clipBtn.addEventListener("click", function () {
+            clipOn = !clipOn;
+            clipCap.textContent = clipOn
+              ? "▶ Preview চলছে… আসল server-এ এখানে video play হবে"
+              : "event-highlight.mp4 · 0:42";
+          });
+        }
+
+        selectChannel("announcements", false);
+      })();
+    </script>
   </body>
 </html>
